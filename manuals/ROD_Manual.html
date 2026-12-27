@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>ROD User and IT Test Manual</title>
+<html lang="en"><head><meta charset="utf-8"><title>ROD User and Beta Tester Manual</title>
 <style>
 @page { size: Letter; margin: 0.62in 0.68in; }
 body { font: 10.1pt/1.35 "DejaVu Sans", sans-serif; color: #172a3a; background: #fff; }
@@ -28,279 +28,281 @@ tr, .keep { break-inside: avoid; }
 </style></head><body>
 <div class="cover">
 <p class="eyebrow">REQUESTS · OPERATIONS · DOCUMENTATION</p>
-<h1>ROD</h1><p class="subtitle">User guide and IT evaluation manual</p>
-<p>PM templates and entry · CM guided editor · Service requests · Safety and troubleshooting</p>
-<div class="danger"><b>Production InfoView:</b> ROD can create work orders, save equipment and labor, and close PMs and CMs. A test click can make a real change. Use only records and actions explicitly authorized by the business owner.</div>
-<div class="warning"><b>Windows preview:</b> This is an experimental evaluation build, not a validated production release. The designated tester must first check startup, Edge sign-in, window handling and read-only workflows on the target Windows computer before any broader IT distribution.</div>
-<p>Prepared 10 December 2026 for an IT evaluation. Screen images use demonstration fixtures; layouts may differ slightly by release and screen size.</p>
-<p><b>Manual revision: 16 December 2026.</b> Appendix A records the actual PM / Initial automation steps for IT and administrators, including browser ownership, searches, data entry, save boundaries and troubleshooting evidence. It describes the development source on that date; older Windows preview packages may not contain all of those changes.</p>
-<p class="small">ROD is a companion to Philips InfoView, not a replacement for clinical procedures, authorization, or checking the actual work order. Names and sample records in the illustrations are examples.</p>
+<h1>ROD</h1><p class="subtitle">A plain-language guide for technicians and beta testers</p>
+<p>Download and install · Daily PM and CM work · Testing · Feedback</p>
+<div class="danger"><b>This can change real InfoView records.</b> ROD can create work orders, save equipment and labor, and close PMs and CMs. A test click can make a real change. Only use records and actions that your supervisor or business owner has approved.</div>
+<div class="warning"><b>Early beta:</b> ROD 0.1.0-beta.1 is still being tried out. It is not a finished production release. Please first make sure you can download it, install it, open it, sign in, and look up records before you save anything.</div>
+<p>Start at the ROD website: <a href="https://xgreenrx-star.github.io/ROD/">https://xgreenrx-star.github.io/ROD/</a>. The pictures in this guide use sample records. Your screens may look a little different.</p>
+<p><b>Manual revision: 27 December 2026.</b> This guide is written for biomed technicians. You do not need to be a programmer to use it. Section 2 shows how to download and install ROD. Section 10 shows how to try ROD and how to send feedback.</p>
+<p class="small">ROD helps you enter work in Philips InfoView. It does not replace your shop procedures, your authorization, or a final check of the actual work order. Names and sample records in the pictures are examples.</p>
 </div>
-<section class="page"><h2>1. Orientation and operating rules</h2>
-<p><b>ROD</b> assists with preventative maintenance (PM), corrective maintenance (CM), service requests (SRs), asset lookups and documentation. InfoView remains the system of record. Carry out the physical work first; review every proposed entry.</p>
-<figure><img src="images/main.png"><figcaption>Figure 1. Main PM screen with an example queue/review message. The header, mode tabs and Template Editor are available across the application.</figcaption></figure>
-<ul><li><b>PM:</b> scan or enter an asset tag or work-order number, review its checklist, equipment and labor, then deliberately close if appropriate.</li>
-<li><b>CM:</b> see open corrective work orders, inspect/edit supported details and add test equipment. CM functionality is still being developed.</li>
-<li><b>Assets:</b> read device information and related work orders; searching is read-only.</li>
-<li><b>Header:</b> SR auto-accept status, latest accepted SR and review count. Open <b>ROD / DASHBOARD</b> for today's activity.</li></ul>
-<div class="danger"><b>When an operation is interrupted or its result is uncertain:</b> do not retry blindly, delete journals, or assume a timeout means nothing was saved. Inspect the work order and its history in InfoView, then follow your organization's escalation process.</div>
+<section class="page"><h2>1. What ROD is for</h2>
+<p><b>ROD</b> helps with preventative maintenance (PM), corrective maintenance (CM), service requests, asset lookups, and documentation. InfoView is still the official record. Do the physical work first. Then review every entry before you save it.</p>
+<figure><img src="images/main.png"><figcaption>Figure 1. Main PM screen. The top bar, mode tabs, and Template Editor are available from here.</figcaption></figure>
+<ul>
+<li><b>PM:</b> scan or type an asset tag or work-order number, review the checklist, equipment, and labor, then close the work order only if that is correct.</li>
+<li><b>CM:</b> see open corrective work orders, review or edit the supported details, and add test equipment. CM is still being finished.</li>
+<li><b>Assets:</b> look up a device and its related work orders. Searching here does not change InfoView.</li>
+<li><b>Top bar:</b> shows service-request status, the last accepted request, and how many items need review. Open <b>ROD / DASHBOARD</b> to see today's activity.</li>
+</ul>
+<div class="danger"><b>If ROD stops in the middle, or you are not sure a save finished:</b> do not try again right away. Do not delete ROD's saved safety files. A timeout does not mean nothing was saved. Open the work order in InfoView, check its history, and follow your shop's usual escalation steps.</div>
 </section>
-<section class="page"><h2>2. First use and sign-in</h2>
-<ol><li>On 64-bit Windows, install Microsoft Edge, then extract the preview ZIP to a new folder under your own profile, for example <code>%LOCALAPPDATA%\ROD-Preview</code>. Do not extract over an existing ROD folder. Open its <b>ROD-Windows-Preview</b> subfolder. For the download-based ZIP, first run <b>Setup-ROD.cmd</b> and wait for setup to complete; it downloads about 1.33 GB. Then run <b>ROD.exe</b>.</li>
-<li>Use an individually authorized InfoView account. Sign in through ROD's browser when prompted; never send passwords or the browser profile with a support request.</li>
-<li>Verify the application shows a ready InfoView session. Use <b>Show Monitor</b> to see the shared browser; hide it again when finished. Do not edit the browser during an active ROD operation.</li>
-<li>Open <b>Settings</b>; verify the technician, personal SR view and other preferences. Keep SR auto-accept off while evaluating read-only behavior.</li>
-<li>Before any write, agree on an explicitly authorized production WO and record its current state. Confirm who will perform and verify any real work.</li></ol>
-<h3>Windows preview dependencies</h3>
-<p>The package includes the ROD runtime, Python workers and their dependencies. Microsoft Edge must already be installed; ROD uses Edge for sign-in and background operations. Windows Credential Manager and access to InfoView are needed for normal use. IT must approve and validate endpoint controls, account permissions, network access and browser behavior on the target PC. If Edge is unavailable, install it through an approved IT process and retry.</p>
-<div class="box"><b>Data handling:</b> local settings, templates, queues and logs can contain operational information. Keep them on an approved, access-controlled, encrypted workstation. Do not email raw logs, cookies, browser profiles, credentials or journals.</div>
-<h3>Monitor and session expiration</h3>
-<p>The visible browser follows its window size when resized, maximized or restored; text zoom stays unchanged, and new tabs follow suit. InfoView's fixed-width sections may still leave whitespace. An existing session adopts this policy on the next lookup or Finish/labor action: no restart, reload or loss of unsaved inputs. Resizing itself does not save WO changes.</p>
-<p><b>If the browser closes or disconnects:</b> ROD pauses work and offers <b>Reopen InfoView</b> / <b>Stay paused</b>. Wait for active workers to finish. Reopen restores access only: no automatic save, labor or close retry. The queue, SR automation and discovery stay paused; Batch pauses after its current worker. Review InfoView and receipts before Retry. Unsaved browser inputs may be lost; a submitted save may have completed. Stay paused does not repeatedly prompt; use Show Monitor to ask again.</p>
-<p>If sign-in expires, ROD may pause an operation and request authentication again. A write already submitted may still have completed. Read InfoView and the journal before retrying. Do not close a browser simply because an operation is taking longer than expected.</p>
+<section class="page"><h2>2. Download, install, and first sign-in</h2>
+<p>Download ROD only from the official website. The current version is <b>ROD 0.1.0-beta.1</b>. Write down the version you installed.</p>
+<ul>
+<li>Website: <a href="https://xgreenrx-star.github.io/ROD/">https://xgreenrx-star.github.io/ROD/</a></li>
+<li>Windows download: <a href="https://github.com/xgreenrx-star/ROD/releases/latest/download/ROD-0.1.0-beta.1-Windows-x86_64.zip">ROD for Windows</a></li>
+<li>Linux download: <a href="https://github.com/xgreenrx-star/ROD/releases/latest/download/ROD-0.1.0-beta.1-Linux-x86_64.zip">ROD for Linux</a></li>
+<li>Android tablet: planned, not available yet. There is no Android download.</li>
+</ul>
+<h3>Windows</h3>
+<ol>
+<li>Use a Windows PC. Microsoft Edge must already be installed. ROD uses Edge to sign in to InfoView and to do the background work.</li>
+<li>Download the Windows file. Right-click it and choose <b>Extract All</b>. Put it in a <b>new</b> folder, such as a new folder in your user area. Do not unzip it on top of an older ROD folder.</li>
+<li>Open the <b>ROD-Windows-Preview</b> folder. Double-click <b>ROD.exe</b>. Leave the other files in that folder. Do not copy <b>ROD.exe</b> out by itself.</li>
+<li>If Windows says the app is from an unknown publisher, first make sure you downloaded it from the official ROD website. Then allow it only if your workplace permits this kind of trial software.</li>
+</ol>
+<h3>Linux</h3>
+<ol>
+<li>Use a Linux desktop computer with a screen. The computer also needs its usual password store, such as GNOME Keyring, so ROD can keep your InfoView sign-in.</li>
+<li>Download the Linux file and extract it into Downloads. Open the <b>ROD-Linux</b> folder.</li>
+<li>Double-click <b>Install ROD</b>. If the computer asks, choose <b>Run</b> or <b>Allow Launching</b>. If that does not start, ask a coworker who is comfortable with Linux to open a terminal in that folder and run <code>bash Install-ROD.sh</code>.</li>
+<li>When install finishes, open <b>ROD</b> from the Applications menu. If you already used ROD on this computer, install keeps your templates, queue, and InfoView sign-in.</li>
+</ol>
+<h3>First sign-in</h3>
+<ol>
+<li>Use your own InfoView account. Sign in in ROD's browser when it asks. Never send your password, or a copy of that browser, with a support request.</li>
+<li>Wait until ROD says the InfoView session is ready. Use <b>Show Monitor</b> if you want to see the InfoView browser. Hide it again when you are done. Do not type in that browser while ROD is working.</li>
+<li>Open <b>Settings</b>. Check your technician name, your personal service-request view, and the other choices. Leave service-request auto-accept off while you are only looking around.</li>
+<li>Before you save anything, agree on one approved work order and write down how it looks now. Know who will do the work and who will check InfoView afterward.</li>
+</ol>
+<h3>What you need on the computer</h3>
+<p>On Windows, Edge must already be installed, and you need access to InfoView. On Linux, the download already includes what ROD needs to run. If your workplace blocks downloads, extra browser windows, or saved sign-ins, stop and ask the person who invited you to the beta. If Edge is missing on Windows, install it the way your workplace normally installs software, then try again.</p>
+<div class="box"><b>Keep work information private.</b> ROD stores templates, queues, and logs on this computer. Those files can include work details. Keep them on an approved, locked-down computer. Do not email logs, saved sign-ins, or ROD's private folders.</div>
+<h3>The InfoView browser and sign-in timeout</h3>
+<p>If you resize, maximize, or restore the InfoView browser, the page follows the window size. The text size stays the same. Some InfoView pages are a fixed width, so you may still see empty space. Changing the window size does not save work-order changes.</p>
+<p><b>If the browser closes or disconnects:</b> ROD pauses and offers <b>Reopen InfoView</b> or <b>Stay paused</b>. Wait until ROD finishes what it was already doing. Reopening only gets you back into InfoView. It does not save, add labor, or close a work order again. The queue and other automatic work stay paused. Check InfoView before you choose Retry. Unsaved typing in the browser may be lost. A save that already started may have finished. If you choose Stay paused, ROD will not keep asking. Use Show Monitor if you want the choice again.</p>
+<p>If your sign-in times out, ROD may pause and ask you to sign in again. A save that already started may still have finished. Check InfoView before you try again. Do not close the browser just because a step is taking longer than you expected.</p>
 </section>
-<section class="page"><h2>3. Create and maintain PM templates</h2>
-<p>Templates store defaults by <b>model number</b>, not by individual asset tag. Always check that a template matches the actual device, checklist and procedure before using it. Template saves are local; they do not themselves save or close an InfoView WO.</p>
-<figure><img src="images/template-editor.png"><figcaption>Figure 2. Template library and status explanation. Example models and messages are fixture data.</figcaption></figure>
-<ol><li>Choose <b>Template Editor</b>. Enter an asset's complete device tag and select <b>Load checklist</b>. ROD reads the model and checklist from an InfoView PM. Review the displayed source WO.</li>
-<li>On <b>Checklist</b>, inspect every line and select Pass, N/A or Fail; enter a measurement or comment only where appropriate. New, unmatched rows are initially set to N/A in the editor: verify them rather than assuming N/A is correct. Repeated checklist rows are kept separately.</li>
-<li>On <b>Equipment</b>, type, scan, or choose the correct test-equipment tags, up to five. The dropdown uses locally saved tags; InfoView validates equipment during processing. A missing, ambiguous or retired tag must not be guessed.</li>
-<li>On <b>Labor</b>, review hours, work performed and rate type. On <b>Close-out</b>, review the explicit status/result and applicable fields. Completion time is not stored as a template default.</li>
-<li>Choose <b>Save template</b>. Review warnings and the status. Saving does not submit a PM or automatically retry a blocked queue item.</li></ol>
-<div class="warning"><b>Manual ready</b> means the stored checklist has rows with Pass/N/A results; other defaults may need attention. <b>Auto approved</b> is an explicit template approval, not the global Auto-complete switch. <b>Review</b> indicates an incomplete checklist; <b>Unsaved</b> means changes are not saved. Hover over the library entry for details and warnings. Live validation is still required.</div>
+<section class="page"><h2>3. Create and keep PM templates</h2>
+<p>A template stores the usual answers for a <b>model</b>, not for one asset tag. Always check that the template matches the actual device, checklist, and procedure. Saving a template only saves it on this computer. It does not save or close a work order in InfoView.</p>
+<figure><img src="images/template-editor.png"><figcaption>Figure 2. Template library. The models and messages in this picture are examples.</figcaption></figure>
+<ol>
+<li>Choose <b>Template Editor</b>. Enter the asset's full tag and choose <b>Load checklist</b>. ROD reads the model and checklist from an InfoView PM. Check the source work order it shows.</li>
+<li>On <b>Checklist</b>, look at every line. Choose Pass, N/A, or Fail. Add a measurement or comment only where it belongs. New lines start as N/A, so check them. Do not assume N/A is right. Repeated checklist lines stay separate.</li>
+<li>On <b>Equipment</b>, type, scan, or choose the correct test-equipment tags, up to five. The list shows tags saved on this computer. InfoView still checks the tags when the PM is processed. Do not guess a missing, unclear, or retired tag.</li>
+<li>On <b>Labor</b>, review hours, work performed, and rate type. On <b>Close-out</b>, review the status, result, and other fields. Completion time is not stored as a template default.</li>
+<li>Choose <b>Save template</b>. Read any warnings. Saving a template does not submit a PM, and it does not retry a stuck queue item.</li>
+</ol>
+<div class="warning"><b>Manual ready</b> means the checklist has Pass or N/A answers, but other defaults may still need a look. <b>Auto approved</b> means someone approved that template for automatic use. That is not the same as turning on Auto-complete. <b>Review</b> means the checklist is incomplete. <b>Unsaved</b> means your changes are not saved yet. Hover over a template name to see details. You still need to check the live work order.</div>
 </section>
-<section class="page"><h2>4. Generate templates from prior PMs</h2>
-<p><b>Template Editor → Discover PM templates…</b> scans a specified inclusive tag range read-only and presents examples for a person's decision. It does not submit InfoView writes.</p>
-<figure><img src="images/discovery.png" style="max-height:2.55in"><figcaption>Figure 3. Guided discovery: review the source PM and labor choice before saving a local draft. All displayed values are examples.</figcaption></figure>
-<ol><li>Enter matching prefix and digit width for <b>From asset tag</b> and <b>To asset tag</b>, e.g. MPW0000 to MPW0200 or VB00000 to VB00200. Choose <b>Start new run</b> and confirm replacement of any saved scan progress.</li>
-<li>Existing model templates, including incomplete ones, are skipped. For a new model, ROD finds Closed PMs and normally selects the latest completion date/time. Choose a different listed Closed PM and <b>Read selected PM</b> if appropriate.</li>
-<li>Compare checklist lines, measurements, comments, equipment, close-out fields and the source WO. If several technician labor lines exist, explicitly choose the one to use; vendor labor is reference only.</li>
-<li><b>Accept - save local Draft</b> saves an unapproved local template. <b>Modify contents…</b> opens the full editor before saving. <b>Reject this example</b> moves past that example; another tag of the same model can be offered later. <b>Skip this tag</b> skips a problematic tag.</li>
-<li><b>Pause after current tag</b>, <b>Resume / retry</b> and <b>Reload progress</b> preserve scan progress. Discovery pauses on ambiguous or incomplete source data rather than silently making a partial template.</li></ol>
-<div style="break-before:page"></div><h2>4. Template examples and review</h2>
-<div class="warning">Historical values are examples, not proof of correct current defaults. Review source data and remove patient, personal, work-order-specific, obsolete equipment or irrelevant values. Discovery does not approve Auto-complete.</div>
-<h3>Sample templates</h3><p>The companion sample file contains two MPW-derived model checklists (R SERIES PLUS and 642E), sanitized to remove source identifiers, measurements, comments and other saved defaults. Results are blank and Auto-complete approval is off. They are for review, not ready-to-run PMs. On an empty installation only, an authorized administrator may copy the file from <code>samples</code> to <code>config/pm_templates.json</code> while ROD is closed. <b>Never overwrite an existing template store</b>; back it up and arrange a safe merge instead.</p>
-<h3>Missing templates</h3><p>When a PM has no template, use <b>Create a template</b> to load the asset tag into Template Editor, or continue and find it later in <b>Review queue</b>. Creating it does not automatically retry the work order.</p>
+<section class="page"><h2>4. Make templates from earlier PMs</h2>
+<p><b>Template Editor → Discover PM templates…</b> looks through a range of asset tags and shows examples for you to accept or reject. It does not save or close anything in InfoView.</p>
+<figure><img src="images/discovery.png" style="max-height:2.55in"><figcaption>Figure 3. Discovery: review the earlier PM and the labor choice before saving a local draft. All values shown are examples.</figcaption></figure>
+<ol>
+<li>Enter a matching start and end tag, such as MPW0000 to MPW0200. The two tags need the same prefix and the same number of digits. Choose <b>Start new run</b>. Confirm if ROD asks to replace earlier scan progress.</li>
+<li>If a model already has a template, even an incomplete one, ROD skips it. For a new model, ROD looks for closed PMs and usually picks the latest one. You can choose a different closed PM and then choose <b>Read selected PM</b>.</li>
+<li>Compare the checklist, measurements, comments, equipment, close-out fields, and source work order. If there is more than one technician labor line, choose the one to use. Vendor labor is only for reference.</li>
+<li><b>Accept - save local Draft</b> saves a template that is not approved yet. <b>Modify contents…</b> opens the full editor first. <b>Reject this example</b> moves on; another tag of the same model may appear later. <b>Skip this tag</b> skips a problem tag.</li>
+<li><b>Pause after current tag</b>, <b>Resume / retry</b>, and <b>Reload progress</b> keep your place. If the earlier PM is unclear or incomplete, discovery pauses instead of making a half-finished template.</li>
+</ol>
+<div style="break-before:page"></div><h2>4. Review template examples</h2>
+<div class="warning">Old values are only examples. They are not proof that the current default is right. Review them and remove patient, personal, work-order-specific, outdated equipment, or other values that do not belong. Discovery does not approve Auto-complete.</div>
+<h3>Sample templates</h3>
+<p>The sample file has two example checklists, R SERIES PLUS and 642E. Names, measurements, comments, and other saved defaults were removed. Results are blank, and Auto-complete is not approved. These samples are for review. They are not ready-to-run PMs. Only on a brand-new install, and only if you are asked to, copy the sample into ROD's template file while ROD is closed. <b>Never overwrite templates that are already in use.</b> Back them up and ask for help merging them.</p>
+<h3>If a PM has no template</h3>
+<p>Use <b>Create a template</b> to open Template Editor for that asset, or leave it and find it later in <b>Review queue</b>. Creating the template does not retry the work order by itself.</p>
 </section>
-<section class="page"><h2>5. Manual PM and Initial entry</h2>
-<div class="danger">Normally, some <b>Accept / Next</b> steps save before final close; leaving does not undo them. In the optional parallel PM pilot (A12), reviewed inputs stay local until <b>Finish</b> submits the pages in order.</div>
-<p class="box"><b>For IT and administrators:</b> see <a href="#pm-automation">Appendix A: What ROD actually does to process a PM</a> for the exact searches, browser clicks, data-entry methods and verification behind these user-facing steps.</p>
-<ol><li>Complete the physical PM. On <b>PM</b>, leave Auto-complete off, enter/scan the tag or WO, and choose <b>Process</b>. If more than one eligible WO is shown, deliberately select the correct PM.</li>
-<li>Confirm the WO, asset and model. Open <b>Pass</b> and review the checklist. Saved defaults are suggestions, not evidence that a check was performed. Blank/Fail rows must be resolved; <b>Show all</b> displays N/A rows. P, N and F set the focused row; Up/Down navigate.</li>
-<li>Select <b>Accept / Next</b>. On <b>Equipment</b>, type, scan or pick tags. <b>Re-check InfoView</b> uses global search. An unchecked <b>Test Equipment</b> flag is advisory; InfoView still validates saves.</li>
-<li>Review <b>Labor</b>: date, hours, work performed and rate. For existing entries, explicitly add a genuinely new line, <b>Update selected</b>, continue with a verified ROD line, or exit. To fix a date from Finish, click the <b>Labor</b> heading, <b>Update selected</b>, change the date and <b>Accept / Next</b>; this edits the same line.</li>
-<li>At <b>Finish PM</b>, verify WO, result, completion date/time and prior changes. <b>Accept / Next</b> submits the close; ROD rereads status/result/time before reporting success. If close is not confirmed, choose it again to recheck the actual InfoView record. ROD does not repeat accepted checklist, equipment or labor; changed or unconfirmed prior work stops for review. <b>Accept / Done</b> returns after confirmed closure.</li></ol>
-<p>Click a previously reached <b>Checklist, Equipment, Labor</b> or <b>Close</b> heading to switch steps without saving; drafts and completion time are kept. Unreached steps and busy, closed or partially submitted work are blocked. Re-accept changed checklist/equipment before continuing.</p>
+<section class="page"><h2>5. Enter a PM or Incoming Inspection by hand</h2>
+<div class="danger">On the usual path, some <b>Accept / Next</b> steps save before the final close. Leaving the screen does not undo those saves. If the optional extra-tab setting is on, your reviewed answers stay on this computer until <b>Finish</b> sends them in order. That setting is described at the end of this guide.</div>
+<p class="box">If you want a plain explanation of what ROD does in InfoView during a PM, see <a href="#pm-automation">Appendix A</a>.</p>
+<ol>
+<li>Finish the physical PM. On <b>PM</b>, leave Auto-complete off. Enter or scan the tag or work order, then choose <b>Process</b>. If more than one work order is shown, choose the correct PM.</li>
+<li>Confirm the work order, asset, and model. Open <b>Pass</b> and review the checklist. Saved defaults are suggestions. They are not proof that the check was done. Blank or Fail lines must be resolved. <b>Show all</b> displays N/A lines. P, N, and F set the highlighted line. Up and Down move between lines.</li>
+<li>Choose <b>Accept / Next</b>. On <b>Equipment</b>, type, scan, or pick tags. <b>Re-check InfoView</b> searches InfoView again. An unchecked <b>Test Equipment</b> box is only a reminder. InfoView still checks the save.</li>
+<li>Review <b>Labor</b>: date, hours, work performed, and rate. If labor is already there, add a truly new line, update the selected line, continue with a ROD line that was already verified, or leave. To fix a date from Finish, click the <b>Labor</b> heading, choose <b>Update selected</b>, change the date, and choose <b>Accept / Next</b>. That edits the same line.</li>
+<li>At <b>Finish PM</b>, check the work order, result, completion date and time, and the earlier changes. <b>Accept / Next</b> closes the work order. ROD then reads InfoView again before it says the close succeeded. If the close is not confirmed, choose Accept / Next again so ROD can recheck the actual record. ROD does not repeat checklist, equipment, or labor that already saved. If earlier work changed or was not confirmed, ROD stops for review. <b>Accept / Done</b> returns after a confirmed close.</li>
+</ol>
+<p>You can click a step you already reached — <b>Checklist</b>, <b>Equipment</b>, <b>Labor</b>, or <b>Close</b> — to look without saving. Drafts and the completion time are kept. You cannot jump ahead to a step you have not reached, or switch while ROD is busy, the work order is closed, or a save is only partly done. If you change the checklist or equipment, accept those steps again before you continue.</p>
 <h3>Optional measurement reminders</h3>
-<p>Edit <b>Result value</b> in place. For a strict limit, <b>&lt;0.5</b> is valid and <b>0.5</b> turns red. When a row has multiple limits, include units and separate readings with commas. Click <b>Comments</b> for the full editor. With <b>Require PM Values</b> on, Next flags missing Passed readings; fill them in or choose <b>Skip missing values &amp; continue</b>.</p>
-<p><b>Insert range from checklist</b> appends limits. With <b>View previous checklist values</b> enabled, hold <b>View last PM</b> or <b>View saved</b> to see a reference; release to restore your entry. Nothing is copied. <b>Prefill PM values from checklist limits</b> fills blank Passed fields in manual entry only. ROD can also complete an older template's tolerance when one target matches (e.g., <b>120 BPM +/- 2</b>). Limits are not measurements. All four settings default off.</p>
-<p>Passed readings enter separate template history only after confirmed checklist saves; repeated items stay distinct and Skip/N/A do not erase them. Storage failures never replay saves; a prior reading may belong to another asset. With <b>Require PM Values</b> on, Quick Entry collects missing readings after its scan, one WO at a time; hold <b>View last PM</b> to see an available prior value without entering it. Out-of-range values require confirmation, and each close is verified before next; <b>Complete missed values</b> reopens the list. Advanced Batch still holds for manual entry.</p>
-<div style="break-before:page"></div><h2>5. Incoming Inspection (Initial) entry</h2>
-<p>Follow the same reviewed steps on the previous page, using <b>Pass</b> with Auto-complete off. If a tag has both an Initial and a PM, select the intended WO in the chooser. Review the shared model defaults; the live checklist must match exactly. If no model checklist is saved, ROD reads this Initial's own checklist in a separate read-only browser context. Existing results, measurements and comments belong to that WO; blank results default to N/A and all rows are shown. Review each item and change any N/A that does not apply. Nothing is saved as a template automatically.</p>
-<p><b>Save default</b> on Checklist or Equipment replaces the shared model defaults for both PMs and Initials, preserving labor and close-out sections; labor defaults can also be saved on Labor. Remove WO-specific values first. Saving either resets a local template's Auto-complete approval to Draft; review and explicitly approve the template again before automatic use. New Initials share the opt-in parallel path (A12); existing sequential attempts keep their history. New labor suggests <b>initl</b> and <b>Registration Date</b>; both are editable. For manual entry, an invalid date warns and defaults to today. The final result is <b>Passed – Incoming Inspection</b>.</p>
-<div class="warning">Automatic Initial processing has been tested with a synthetic browser fixture, not a live automatic close. Validate an authorized example before relying on it operationally.</div>
-<figure><img src="images/pm-checklist.png"><figcaption>Figure 4. Checklist review with synthetic items. Hidden N/A items can be shown; blank or failed results block progress.</figcaption></figure>
+<p>You can edit <b>Result value</b> on the line. For a limit such as less than 0.5, <b>&lt;0.5</b> is valid and <b>0.5</b> turns red. If a line has more than one limit, include the units and separate the readings with commas. Click <b>Comments</b> to open the full comment box. If <b>Require PM Values</b> is on, Next points out missing Passed readings. Fill them in, or choose <b>Skip missing values &amp; continue</b>.</p>
+<p><b>Insert range from checklist</b> adds the limits to the comment. If <b>View previous checklist values</b> is on, hold <b>View last PM</b> or <b>View saved</b> to see an earlier reading. Release the button to return to your own entry. Nothing is copied. <b>Prefill PM values from checklist limits</b> fills blank Passed fields during manual entry only. ROD can also fill an older template's tolerance when one target matches, such as <b>120 BPM +/- 2</b>. A limit is not a measurement. All four of these settings start off.</p>
+<p>Passed readings are kept in template history only after the checklist save is confirmed. Repeated lines stay separate. Skip and N/A do not erase earlier readings. If history cannot be saved, ROD does not repeat the InfoView save. An earlier reading may belong to a different asset. If <b>Require PM Values</b> is on, Quick Entry asks for missing readings after the scan, one work order at a time. Hold <b>View last PM</b> to see an earlier value without entering it. A value outside the range needs a confirmation. Each close is checked before the next work order. <b>Complete missed values</b> opens the list again. Advanced Batch still stops for manual entry.</p>
+<div style="break-before:page"></div><h2>5. Incoming Inspection</h2>
+<p>Use the same reviewed steps, with <b>Pass</b> and Auto-complete off. If a tag has both an Incoming Inspection and a PM, choose the work order you meant. Review the shared model defaults. The live checklist must match exactly. If no model checklist is saved, ROD reads this Incoming Inspection's own checklist without changing it. Existing results, measurements, and comments belong to that work order. Blank results start as N/A, and every line is shown. Review each line and change any N/A that does not belong. ROD does not save a template unless you ask it to.</p>
+<p><b>Save default</b> on Checklist or Equipment replaces the shared model defaults for both PMs and Incoming Inspections. Labor and close-out stay as they were, unless you save labor defaults on the Labor step. Remove work-order-specific values first. Saving a default turns Auto-complete approval back to Draft. Review and approve the template again before automatic use. New Incoming Inspections can use the optional extra-tab setting. Work that already started on the usual path keeps that history. New labor suggests <b>initl</b> and the <b>Registration Date</b>. You can edit both. If the date is not valid, ROD warns you and uses today. The final result is <b>Passed – Incoming Inspection</b>.</p>
+<div class="warning">Automatic Incoming Inspection has been tried with sample screens, not with a live automatic close. Check one approved example before you rely on it for real work.</div>
+<figure><img src="images/pm-checklist.png"><figcaption>Figure 4. Checklist review with sample items. Hidden N/A items can be shown. Blank or failed results stop you from continuing.</figcaption></figure>
 </section>
 <section class="page"><h2>6. Queue and Auto-complete</h2>
-<h3>Queue management</h3><p>Open <b>Review queue</b> for waiting items and failures. <b>Pause</b> stops after the current operation, not an in-flight save. <b>Resume</b> advances waiting items, never silently retries failures. Manual work waits for your next action. <b>Skip current item</b> and dismissal preserve safety history.</p>
-<p><b>Retry a failed item:</b> in Review queue, select its <b>needs review</b> row and choose <b>Retry selected item…</b>, double-click it or press Enter. Confirm after checking saved progress. The current Auto-complete setting applies and can save/close an approved WO. An older failure retries ahead of waiting work; completed entries are not repeated. Busy workers, browser-loss pauses and storage errors block Retry. Finish another active manual item first.</p>
-<p>After restart, interrupted active items become <b>needs review</b>. Inspect InfoView and the relevant journal before retrying. Right-click the entry box to import a UTF-8 text/CSV file or paste a copied list into the queue. Use one tag or WO per line, without a header or extra columns; a bad row rejects the whole list. Each file or pasted list is limited to 1 MB. An idle queue starts immediately unless staging is enabled. A staged queue may be previewed before start; this preview does not validate all live data.</p>
-<p>To copy work orders from InfoView, sign in and choose <b>Advanced PM → Copy My Incoming Inspections</b>. ROD reads all pages of that view in a temporary tab and copies matching WO numbers, one per line. It does not change or enqueue them. If the view cannot be read or has no matches, the clipboard is unchanged. Use the entry box's right-click paste-list option to add them to the queue.</p>
-<h3>Auto-complete PM / Initial</h3><div class="danger"><b>High impact:</b> enabling Auto-complete and processing an eligible PM or Initial can save the checklist and equipment, add labor and close the WO without a per-item review. Keep it off during routine IT bug hunting on production.</div>
-<ol><li>Perform the physical work and approve the shared model template only after reviewing all defaults. Approval is separate from the main toggle.</li><li>Enable the main toggle and acknowledge the warning only when authorized. Reload or enter the intended WO; already loaded work is not automatically processed.</li><li>Monitor the queue and final verified result. Ambiguous, unsupported, missing or invalid values go to review. A failed item can be followed by the next queued item while Auto-complete stays enabled.</li><li>Turn the toggle off when finished. Inspect InfoView and the journal after any uncertain or interrupted write; do not remove a journal to force a retry.</li></ol>
-<p>For an Initial, Auto-complete uses <b>initl</b>, the freshly verified <b>Registration Date</b>, and <b>Passed – Incoming Inspection</b>. A missing, invalid or future Registration Date stops before defaults are submitted for manual review. The experimental pilot uses the same parallel path for new PMs and Initials; with it off, both remain sequential.</p>
-<p>Existing equipment is preserved; conflicting equipment/defaults stop processing. Auto-complete adds one technician labor line and verifies it before attempting close. It is not a substitute for checking physical work or approving each applicable default.</p>
+<h3>The queue</h3>
+<p>Open <b>Review queue</b> to see waiting items and failures. <b>Pause</b> stops after the current step. It does not cancel a save that is already underway. <b>Resume</b> moves on to waiting items. It does not quietly retry a failure. Manual work waits for your next action. <b>Skip current item</b> leaves the earlier safety history in place.</p>
+<p><b>To retry a failed item:</b> in Review queue, select the <b>needs review</b> row and choose <b>Retry selected item…</b>, or double-click it, or press Enter. Confirm only after you have checked what already saved. The current Auto-complete setting still applies, so a retry can save and close an approved work order. An older failure is retried before the waiting items. Completed items are not run again. Retry is blocked while ROD is busy, while the browser is paused, or while the queue cannot be saved. Finish any other manual item first.</p>
+<p>After a restart, items that were in progress become <b>needs review</b>. Check InfoView and ROD's saved safety record before you retry. Right-click the entry box to import a simple text or spreadsheet list, or to paste a copied list. Use one tag or work order per line. Do not include a header row or extra columns. If one line is wrong, ROD rejects the whole list. A file or pasted list can be up to 1 MB. If the queue is idle, it starts right away unless you asked to preview it first. A preview does not check every live InfoView record.</p>
+<p>To copy Incoming Inspection work orders from InfoView, sign in and choose <b>Advanced PM → Copy My Incoming Inspections</b>. ROD reads that view and copies the work-order numbers, one per line. It does not change them or add them to the queue. If the view cannot be read, or nothing matches, the clipboard stays as it was. Use the entry box right-click paste option to add the list to the queue.</p>
+<h3>Auto-complete PM / Incoming Inspection</h3>
+<div class="danger"><b>This can close work orders with no extra review.</b> If Auto-complete is on, an eligible PM or Incoming Inspection can have its checklist and equipment saved, labor added, and the work order closed. Leave Auto-complete off during ordinary beta testing on live records.</div>
+<ol>
+<li>Do the physical work. Approve the model template only after you have reviewed every default. Approving a template is separate from turning on the Auto-complete switch.</li>
+<li>Turn the switch on and accept the warning only if you are authorized. Then enter or reload the work order. A work order that is already open is not processed automatically.</li>
+<li>Watch the queue and the final result. Unclear, missing, or invalid values go to review. If one item fails, Auto-complete can continue with the next item and stay on.</li>
+<li>Turn the switch off when you are done. If a save was interrupted or you are not sure it finished, check InfoView and ROD's saved safety record. Do not delete that record to force a retry.</li>
+</ol>
+<p>For an Incoming Inspection, Auto-complete uses <b>initl</b>, the current <b>Registration Date</b>, and <b>Passed – Incoming Inspection</b>. If the Registration Date is missing, invalid, or in the future, ROD stops for a person to review it. The optional extra-tab setting can be used for new PMs and Incoming Inspections. If that setting is off, ROD uses the usual one-screen path.</p>
+<p>Existing equipment is left in place. If the equipment or defaults conflict, ROD stops. Auto-complete adds one technician labor line and checks it before it tries to close. It does not replace the physical work, and it does not replace your approval of the defaults.</p>
 </section>
-<section class="page"><h2>7. Corrective maintenance (early feature)</h2>
-<figure><img src="images/cm-editor.png" style="max-height:2.8in"><figcaption>Figure 5. CM guided editor during a synthetic read; editable fields become available after verification.</figcaption></figure>
-<ol><li>Select <b>CM</b>; search by WO/tag or double-click a listed WO. <b>Refresh list</b> rereads My Open CM Work Orders.</li><li>The banner tracks WO identity, CM type and open-status verification. Editing/Save unlock afterward. Requester details use Service Requestor fields.</li><li><b>Details → Use as observed problem</b> fills Problem observed, not the clipboard. Replacing observations requires confirmation. <b>More</b> reveals extra fields. <b>Save details</b> leaves the CM open.</li><li><b>Test Equipment:</b> add a tag or template equipment to five slots. To remove one, select its saved slot/tag, click <b>Remove selected</b> and confirm. Removing the last sets Equipment Used to No. Changes are verified.</li><li><b>Labor → Add labor:</b> review technician, date, hours, work performed, rate and flags. Hours/text start blank; future dates are refused. <b>Save labor</b> adds and verifies one entry. Drafts require discard confirmation and do not survive restart.</li><li><b>Review:</b> save a selected open status, or choose a closing status, result, fault code and local completion date/time. Save the reported problem, problem observed and diagnosis first. Check the WO and choices in the confirmation before closing. Future times are refused; InfoView validates and ROD verifies the save. Opening Review may update the wizard step.</li></ol>
-<div class="warning">Existing labor edits, vendor labor and Parts &amp; Expenses remain in InfoView. For an uncertain status or close, inspect InfoView and reopen the WO before retrying. Unverified equipment must be reread. An uncertain labor save blocks another entry: use <b>Check save status</b> or <b>Refresh labor</b>; inspect InfoView if unresolved. Never remove a labor journal to force a retry. Saves are never replayed automatically.</div>
-<p>Building/floor/room and Detailed location are separate read-only fields. All 11 list columns start compact; headings include <b>Work Order</b>, <b>Tag Number</b>, <b>Result</b> and <b>Latest Labor</b>. Clipped text pauses, scrolls slowly, then repeats. Drag heading edges to resize; widths survive refresh for the session. Selection preserves status colors.</p>
+<section class="page"><h2>7. Corrective maintenance</h2>
+<figure><img src="images/cm-editor.png" style="max-height:2.8in"><figcaption>Figure 5. CM editor during a sample lookup. You can edit after ROD confirms the work order.</figcaption></figure>
+<ol>
+<li>Select <b>CM</b>. Search by work order or tag, or double-click a listed work order. <b>Refresh list</b> reads My Open CM Work Orders again.</li>
+<li>The banner shows whether ROD confirmed the work order, that it is a CM, and that it is still open. Edit and Save unlock after that. Requester details come from the Service Requestor fields.</li>
+<li><b>Details → Use as observed problem</b> fills Problem observed. It does not copy to the clipboard. Replacing an observation asks for confirmation. <b>More</b> shows extra fields. <b>Save details</b> leaves the CM open.</li>
+<li><b>Test Equipment:</b> add a tag or template equipment to the five slots. To remove one, select the saved slot or tag, choose <b>Remove selected</b>, and confirm. If you remove the last one, Equipment Used becomes No. ROD checks the change.</li>
+<li><b>Labor → Add labor:</b> review technician, date, hours, work performed, rate, and flags. Hours and notes start blank. Future dates are refused. <b>Save labor</b> adds one entry and checks it. If you leave a draft, ROD asks before discarding it. Drafts do not survive a restart.</li>
+<li><b>Review:</b> save an open status, or choose a closing status, result, fault code, and completion date and time. Save the reported problem, problem observed, and diagnosis first. Check the work order and your choices in the confirmation before closing. Future times are refused. InfoView checks the save, and ROD checks it again. Opening Review may move the step marker.</li>
+</ol>
+<div class="warning">Edits to existing labor, vendor labor, and Parts &amp; Expenses stay in InfoView. If a status or close is uncertain, check InfoView and reopen the work order before you try again. If equipment was not confirmed, read it again. If a labor save is uncertain, ROD blocks another entry. Use <b>Check save status</b> or <b>Refresh labor</b>, and check InfoView if it is still unclear. Never delete ROD's labor safety record to force a retry. ROD never repeats a save on its own.</div>
+<p>Building, floor, room, and Detailed location are shown separately and cannot be edited here. The list starts compact so the columns fit. Headings include <b>Work Order</b>, <b>Tag Number</b>, <b>Result</b>, and <b>Latest Labor</b>. Long text pauses, scrolls slowly, then repeats. Drag a heading edge to change the width. Those widths last for this session. Selected rows keep their status colors.</p>
 </section>
-<section class="page"><h2>8. Service requests, dashboard and assets</h2>
-<h3>Opening an accepted SR's CM</h3><p>In the navy header, double-click <b>Last SR accepted</b>. ROD reads that SR's related WOs and opens its verified non-Closed CM in the guided editor. If several qualify, select the intended WO. If no qualifying WO or saved SR link is available, ROD shows a message. The action is also available by double-clicking an accepted SR in <b>ROD / DASHBOARD</b>. Close any other work-order editor and finish active operations first. Opening does not itself save.</p>
-<h3>SR auto-accept</h3><p>In <b>Settings</b>, <b>Auto accept Service Requests</b> is a real production action: accepting an eligible SR creates a WO. It is off by default and requires confirmation. Select the appropriate personal view, technician and interval; the first scheduled check follows the interval. <b>Check now</b> while auto-accept is off is read-only. Reassigning Site Manager escalations is a separate opt-in. Safety pauses and uncertain acceptance need inspection before reset.</p>
-<h3>Dashboard and labor</h3><p>The dashboard lists today's accepted SRs, closed PMs, queue review items, SRs needing manual review and labor subtotal. Select an SR and choose <b>Open selected SR in InfoView</b> to open the SR itself. The subtotal comes from the Monthly Labor Hours report's saved filters and displayed technician, which may not match the current user.</p>
-<h3>Assets</h3><p>Select <b>Assets</b>, enter a device tag and search. Confirm the exact asset or choose a result; review its fields and related WOs. Opening a PM or CM from the asset view switches to the respective workflow; inspect the target before making changes.</p>
+<section class="page"><h2>8. Service requests, dashboard, and assets</h2>
+<h3>Open the CM for an accepted service request</h3>
+<p>In the dark top bar, double-click <b>Last SR accepted</b>. ROD looks up that request's related work orders and opens the matching open CM. If more than one work order fits, choose the one you meant. If ROD cannot find a matching work order, it shows a message. You can also double-click an accepted request on <b>ROD / DASHBOARD</b>. Close any other work-order screen and wait for current work to finish first. Opening the CM does not save anything.</p>
+<h3>Automatic service-request accept</h3>
+<p>In <b>Settings</b>, <b>Auto accept Service Requests</b> is a real live action. Accepting an eligible request creates a work order. It starts off and asks you to confirm. Choose the personal view, technician, and interval. The first automatic check waits for that interval. <b>Check now</b> only looks, as long as auto-accept is off. Reassigning Site Manager escalations is a separate choice. If ROD pauses for safety, or an accept is uncertain, check InfoView before you reset it.</p>
+<h3>Dashboard and labor</h3>
+<p>The dashboard lists today's accepted requests, closed PMs, queue items that need review, requests that need a person, and a labor subtotal. Select a request and choose <b>Open selected SR in InfoView</b> to open the request itself. The labor subtotal comes from the Monthly Labor Hours report, using that report's saved filters and technician. That technician may not be you.</p>
+<h3>Assets</h3>
+<p>Select <b>Assets</b>, enter a device tag, and search. Confirm the exact asset, or choose a result. Review the fields and related work orders. If you open a PM or CM from this view, ROD switches to that work. Check the target before you change anything.</p>
 </section>
 <section class="page"><h2>9. Advanced batch PM</h2>
-<div class="danger">Batch actions can modify many live work orders. Do not run a production batch for bug hunting without explicit authorization, a reviewed list, an owner, a rollback/reconciliation plan, and a decision about partial completion.</div>
-<p>Open <b>Advanced PM → Batch PM Status Change</b>. Paste WO numbers or load an accepted CSV; invalid input rejects the import and duplicate numbers are removed.</p>
-<ol><li>Work through <b>Work orders &amp; outcome → Checklist → Test equipment → Labor → Parts &amp; expenses → Completion &amp; comments → Review &amp; process → Results</b>. Navigating between steps does not submit changes.</li><li>Optional fields generally preserve existing data until explicitly changed. Review checklist group/model matching and exact row ordering. Equipment replacement and clear modes are destructive. Labor, parts and expenses entered in a batch apply to every included WO.</li><li>Use <b>Check only</b> for the optional preflight before any business saves. It may navigate forms, but is not a guarantee of later success; execution rereads data.</li><li>Review the exact plan and final confirmation. <b>Start processing — apply these changes</b> begins writes. A later failure can leave earlier stages saved. Inspect results, errors and each affected WO; do not assume the batch is atomic.</li></ol>
-<p>Leave status unchanged is the default. Closed WOs are skipped. Optional error skipping does not bypass replay/uncertain-save protections. Special outcomes such as Cannot Locate can remove equipment links before close and require particular care. Closing Passed PM requires an exact complete Pass/N/A checklist.</p>
-</section>
-<section class="page"><h2>10. IT bug-hunting plan</h2>
-<p>For PM browser ownership, actual actions, save boundaries and timing logs, use <a href="#pm-automation">Appendix A</a> alongside this evaluation plan. Check the documented build date before comparing results.</p>
-<p>Start with read-only checks. Record build identification, Windows version, display scaling, steps, expected and actual behavior, timestamp and a sanitized screenshot. Do not include credentials, cookies, patient data or unredacted logs in a ticket.</p>
-<table><tr><th>Area</th><th>Suggested test and expected observation</th><th>Production impact</th></tr>
-<tr><td>Launch / login</td><td>Open once; sign in using an authorized account; verify session status, monitor show/hide, expiry and restart behavior.</td><td>Read/sign-in only.</td></tr>
-<tr><td>Assets / CM list</td><td>Look up an authorized tag, confirm identity and fields in InfoView; sort, scroll, select, hover and open a CM without saving.</td><td>Read only until a save is chosen.</td></tr>
-<tr><td>SR navigation</td><td>Double-click the latest accepted SR header and an accepted SR in the dashboard. Verify the exact linked open CM, chooser and missing-link/error states.</td><td>Read only. Do not enable auto-accept to create test records.</td></tr>
-<tr><td>Templates</td><td>Load an approved asset tag; compare model and checklist with InfoView. Test draft save, warnings, search and status hover. Review generated examples without approving Auto-complete.</td><td>Reads InfoView; saves local template only.</td></tr>
-<tr><td>Discovery</td><td>Use a small approved tag range, pause/resume, inspect source and reject or save an example locally.</td><td>Read-only InfoView; local draft save.</td></tr>
-<tr><td>Queue</td><td>Use approved records to inspect queue, pause, skip and review behavior without advancing a PM save step.</td><td>Local queue changes; inspect labels before action.</td></tr>
-<tr><td>Write paths</td><td>Only with separate written authorization: test one designated WO, compare each field and history before/after, verify labor duplication and final status, then document cleanup.</td><td><b>Real writes and possible closure.</b></td></tr></table>
-<p>For a reproducible defect, include exact UI step, mode, feature, visible error, WO state before/after, whether any Save/Accept was clicked, and whether the operation was still running. Escalate uncertain outcomes immediately; preserve safety journals.</p>
-</section>
-<section class="page"><h2>11. Troubleshooting and data protection</h2>
-<table><tr><th>Symptom</th><th>Action</th></tr>
-<tr><td>No saved template</td><td>Use Create a template or Review queue; load the correct asset checklist, review and save a local draft. Retry the PM only deliberately.</td></tr>
-<tr><td>Template needs review</td><td>Hover for listed problems. Verify checklist Pass/N/A, equipment, labor and close-out. Manual-ready and Auto-approved mean different things.</td></tr>
-<tr><td>Equipment not found</td><td>Verify the exact tag and active InfoView record. Missing or ambiguous matches stop the affected PM; do not substitute a guessed asset.</td></tr>
-<tr><td>SR will not open a WO</td><td>Confirm sign-in, finish other work, check the saved SR link and the related WO's CM type/open status. The error appears in ROD.</td></tr>
-<tr><td>Timeout / failed save</td><td>Inspect InfoView and corresponding journals; a write may have succeeded. Do not blindly retry, delete a lock/journal or claim success.</td></tr>
-<tr><td>Login required</td><td>Complete login in the ROD browser. Pending writes need independent inspection before retry; uncertain SR acceptances keep their safety block.</td></tr></table>
-<h3>Back up and restore</h3><p>Settings → <b>Export backup</b> encrypts local configuration with a passphrase; the passphrase cannot be recovered. The InfoView login and browser profile are excluded. Restore validates the archive, backs up current data and closes ROD. Keep backups encrypted and access-controlled; do not overwrite active files manually.</p>
-<p>Configuration and logs may contain business or personal information. Sign-in data is held in an encrypted session and OS keychain where available; profile and backups still require disk and account protection. Do not distribute the operator's <code>private/</code>, <code>logs/</code>, queue, SR history, technician cache or existing settings as a sample.</p>
-<p class="small">This is a pre-release guide; product behavior, package layout and Windows support must be revalidated for the delivered build.</p>
-</section>
-<section class="page appendix" id="pm-automation"><h2>Appendix A. What ROD actually does to process a PM</h2>
-<p><b>Audience:</b> IT, administrators, support staff and authorized evaluators. This appendix describes the normal guided Passed PM path in the development source as of <b>15 December 2026</b>. Auto-complete uses the same main save helpers but has a different approval and orchestration path. Advanced Batch PM and CM are separate workflows; do not assume this sequence describes them.</p>
-<div class="warning"><b>Version matters:</b> a manual update does not update an executable or a running browser daemon. Windows preview ZIPs already distributed can predate these changes. Record the package/build and whether the daemon was restarted before interpreting a trace. No claim of a complete PM speed improvement is made here.</div>
-<h3>A1. Browser, tabs and worker processes</h3>
+<div class="danger">Batch can change many live work orders at once. Do not run a live batch just to look for problems unless you have approval, a reviewed list, a person responsible, and a plan for checking any work orders that only partly finished.</div>
+<p>Open <b>Advanced PM → Batch PM Status Change</b>. Paste work-order numbers or load a simple spreadsheet list. If the list is not valid, ROD rejects it. Duplicate numbers are removed.</p>
 <ol>
-<li>The long-running Python <b>daemon</b> keeps a headed browser with a persistent profile: Chromium on Linux, Microsoft Edge on Windows. Outside Monitor it stays minimized.</li>
-<li>At daemon startup, the controller takes the existing initial page, or creates a page if none exists, opens sign-in and keeps the authenticated browser alive. It is not intended to start a new browser for every PM.</li>
-<li>Lookup, equipment and labor buttons start short-lived Python <b>client/helper processes</b>. They send jobs to the existing daemon; they do not independently sign in or launch another browser. Jobs are serialized through local request/result files and a lock.</li>
-<li>The daemon retains its original page reference. Selecting a different tab manually does <b>not</b> automatically retarget it. An editor-opening helper can follow a new page if InfoView creates one, but that local page selection is not a general synchronization with the user's active tab.</li>
-<li>A reused browser can still perform document navigations, reloads and storage-related temporary-page activity. <b>One browser does not mean zero page loads, and one browser window does not mean one tab.</b></li>
+<li>Move through <b>Work orders &amp; outcome → Checklist → Test equipment → Labor → Parts &amp; expenses → Completion &amp; comments → Review &amp; process → Results</b>. Moving between steps does not save anything.</li>
+<li>Optional fields usually leave existing data alone until you change them. Check that the checklist group and model match, and that the rows are in the right order. Replacing or clearing equipment cannot be undone from this screen. Labor, parts, and expenses entered in a batch apply to every work order in the list.</li>
+<li>Use <b>Check only</b> if you want a look before any saves. It may open forms, but it does not guarantee the later save will succeed. ROD reads the live data again when it actually runs.</li>
+<li>Review the plan and the final confirmation. <b>Start processing — apply these changes</b> starts the saves. If a later step fails, earlier steps may already be saved. Check the results and each affected work order. Do not assume the whole batch finished or failed together.</li>
 </ol>
-<p><b>Optional pilot:</b> the default remains one Guided Editor. Settings can explicitly enable four preloaded PM-step tabs in that same browser, with sequential saves and fresh final verification. See A12 for the differences and limits.</p>
-<div class="danger"><b>Ownership rule:</b> do not manually navigate, edit, save, close tabs or sign out while a ROD job is running. Monitor shows the browser; it does not make simultaneous manual and automated editing safe. Before resuming automation after manual work, confirm the intended WO and allow ROD to revalidate it.</div>
-<h3>Guided PM: local actions versus InfoView writes</h3>
-<table><tr><th>ROD action</th><th>What happens in InfoView</th></tr>
-<tr><td>Process tag / WO</td><td>Search and read the verified record; no PM submission.</td></tr>
-<tr><td>Checklist Accept / Next</td><td>Open local Equipment window; checklist changes remain proposed.</td></tr>
-<tr><td>Equipment Accept / Next</td><td>Open Guided Editor, apply checklist and equipment; advance to Labor.</td></tr>
-<tr><td>Labor acceptance</td><td>Add or explicitly edit labor, click Save and verify the saved row.</td></tr>
-<tr><td>Finish acceptance</td><td>Save &amp; Close Work Order; independently verify the closed record.</td></tr></table>
+<p>Leaving status unchanged is the starting choice. Closed work orders are skipped. Skipping errors does not skip the safety checks for uncertain saves. Some outcomes, such as Cannot Locate, can remove equipment links before close, so use extra care. Closing a Passed PM needs a complete Pass or N/A checklist.</p>
 </section>
-<section class="page appendix"><h2>Appendix A. Search and record selection</h2>
-<h3>A2. Asset-tag lookup: where the search is entered</h3>
-<p>For a device tag entered on ROD's PM screen, such as a complete MPW tag, the normal sequence is:</p>
-<ol>
-<li>Send the tag to the existing daemon's controlled page.</li>
-<li>Look for a visible, enabled, editable Search field on the current trusted InfoView customer page. <b>Do not require <code>/home</code>.</b> If Search is absent or cannot be focused within five seconds, navigate the same tab to Home and wait for its Search field before entering the search. Report an error if Home also fails.</li>
-<li>Use that field, normally the <b>top-right InfoView global Search</b>: focus it directly, fill the complete asset tag and press <b>Enter</b>. Focusing avoids waiting for geometric click stability. This reuses the authenticated browser; Home fallback is a document load, not a new sign-in/session.</li>
-<li>Wait for refreshed results containing the requested tag link or an explicit no-match/legacy result. Click the exact result, wait for the device identity/status and read it. Partial-name fallback still requires exact saved-record identity verification.</li>
-<li>Read the asset's <b>Work Orders related list</b>. Expand or paginate that list if necessary, collect non-Closed candidates and ask the user to choose when more than one qualifies.</li>
-<li>Validate the chosen WO link, then <b>navigate directly to that URL</b>. Wait for its WO number, tag, status and record type, not global network idle. Read and verify those details. This remains a document navigation, not a new browser session.</li>
-</ol>
-<p class="small"><b>WO-number entry:</b> uses the same native Search field and exact-record verification, without first attempting Salesforce API requests. This avoids repeated unauthorized API requests before UI fallback. A read-only Initial sample measured <b>9.38 seconds</b> directly in InfoView versus <b>10.20 seconds</b> from ROD entry to its editable local checklist; this is not a general performance guarantee or a full-close timing.</p>
-<h3>Readiness and retries are additional work</h3>
-<p>The revised lookup waits only for the next operation's required results or record fields. These bounded waits return as soon as the data is ready, even while unrelated background requests continue. A result from the prior search is not accepted as proof the new search finished. Missing required data is a failure, not assumed readiness.</p>
-<p>A lookup helper can retry up to three times, reusing Search without an automatic Home detour. Related-list recovery can reload the asset after a data-specific wait; chosen-record recovery can revisit its URL. The frontend can separately retry transient errors. <b>Waiting for InfoView (try 1 of 3)</b> is the initial-attempt message, not proof of a prior failure.</p>
-<div class="box"><b>Scope:</b> the Home prerequisite and generic network-idle waits are removed from this UI lookup path. Other workflows can still use the legacy readiness helper. The chosen WO still opens by verified URL. Offline regression checks do not establish an end-to-end live PM speed improvement.</div>
-</section>
-<section class="page appendix"><h2>Appendix A. Review and equipment acceptance</h2>
-<h3>A3. Checklist review in ROD is initially local</h3>
-<p>ROD loads model-template defaults locally and displays its Checklist window. The operator's selections are proposed data, not proof of physical work or evidence of a saved InfoView checklist.</p>
-<p>On the normal new guided attempt, changing checklist results in ROD does <b>not</b> immediately enter them into InfoView. Checklist <b>Accept / Next</b> opens ROD's Equipment window. The live checklist submission is deferred until Equipment acceptance.</p>
-<div class="box"><b>Critical comparison:</b> ROD's Equipment <b>Accept / Next</b> is not equivalent to a human clicking Next on an already-prepared InfoView Equipment page. ROD may still need to open the editor, fill the entire checklist, save it by advancing to Equipment, fill equipment and advance again before showing Labor.</div>
-<h3>A4. Equipment Accept / Next: default single-editor path</h3>
-<ol>
-<li><b>Validate and journal.</b> Check the requested WO, asset tag, model, device type and non-Closed PM status. Read the saved equipment snapshot and validate the proposed additions. Write a local progress receipt before the save stages.</li>
-<li><b>Open the editor.</b> If not already in the correct Guided Editor, click <b>PM Guided Editor</b> on the verified WO detail page. Wait for the editor header and check its WO number. Follow a new page if InfoView opens one.</li>
-<li><b>Reach PM Checklist.</b> If already selected, do not click it again. For adjacent steps, use the first visible exact <b>Next</b> button when available; otherwise click the exact step-path option. Verify the WO before and after navigation.</li>
-<li><b>Fill the checklist.</b> Read the actual checklist, match every reviewed item (including repeated rows) and reject mismatches. The shared checklist writer uses <b>JavaScript within the page</b> to set Result, Result Value and Comments controls and dispatch input/change events. It does not click and type through each checklist row individually. Read the resulting controls back and compare them with the proposed values.</li>
-<li><b>Save checklist through progression.</b> Click InfoView's native <b>Next</b> to reach <b>Test Equipment Used</b>. Wait for the actual <b>Was Test Equipment Used?</b> combobox, not just its optional visible label.</li>
-<li><b>Set equipment usage.</b> Use the shared exact-option helper to choose Yes or No for <b>Was Test Equipment Used?</b>, then verify the value. Already-matching values are left alone; no partial-name fallback is used.</li>
-<li><b>Select new equipment.</b> For each needed tag, clear and type the tag into the appropriate <b>Test Equipment 1-5 lookup field</b>, wait for the exact suggestion and click it. Existing equipment is preserved; already-saved tags are skipped. Missing, duplicate or ambiguous matches and lack of an empty slot stop the operation. Explicit additional equipment defaults are applied when supplied.</li>
-<li><b>Save equipment through progression.</b> Click native <b>Next</b> to reach <b>Labor</b>. Wait for <b>Add Technician Labor Entry</b> to be visible, recheck the WO identity and record the successful equipment stage. There is no normal intermediate <b>Save &amp; Exit</b> detour on this guided path.</li>
-</ol>
-<p>If the saved equipment already satisfies the requested values and there are no additional fields to apply, the helper can skip the equipment edits and navigate to Labor. If a matching successful progress receipt exists, it can open Labor without replaying the saved checklist and equipment. These branches are guarded by the reviewed values and recorded state, not a blind retry.</p>
-</section>
-<section class="page appendix"><h2>Appendix A. Labor entry and save</h2>
-<h3>A5. A separate job loads ROD's Labor window</h3>
-<p>After the equipment result returns, the frontend opens its Labor window and starts a <b>separate labor-list helper request</b>. Even though InfoView is already on Labor, this adds another client/daemon round trip.</p>
-<ol>
-<li>Reuse the correct editor's Labor screen if ready; otherwise use the verified step-navigation helper. A labor form already left open blocks a fresh load to avoid duplicate entry.</li>
-<li>Wait for visible loading spinners to disappear and read the saved labor rows and stable record IDs.</li>
-<li>Load the local labor template, recent work text and any verified ROD labor receipt.</li>
-<li>If the locally cached <b>Rate Type</b> options are not fresh, click <b>Add Technician Labor Entry</b>, open the <b>Rate Type</b> dropdown, read its options, press Escape and click <b>Close without saving</b>. The options are cached for a week. With fresh options, this probe is skipped.</li>
-</ol>
-<h3>A6. Accepting a new labor entry</h3>
-<ol>
-<li>Recheck the WO and compare the current saved labor list with the list the operator reviewed. If it changed, stop rather than add another entry.</li>
-<li>Click <b>Add Technician Labor Entry</b> and wait for <b>Time Worked (hours)</b>.</li>
-<li>Click the hours control, select the existing text with Control+A, clear it, type the requested decimal hours and press Tab. Read the value back numerically.</li>
-<li>Fill <b>Work Performed</b> and set the requested <b>Rate Type</b>. Fill the chosen <b>Labor Date</b> (today unless deliberately changed), set <b>Overtime = No</b> for a new entry and apply any explicitly supplied additional defaults.</li>
-<li>Supported defaults are read before editing; already-matching values are left alone. Changed values use the visible exact controls and are read back.</li>
-<li>Write a durable <b>saving</b> labor journal before clicking the form's <b>Save</b> button.</li>
-<li>Wait for the form to disappear and for the saved labor row to appear with the expected hours and work performed. Verify the new record ID and applicable date/defaults, then mark the labor receipt verified.</li>
-</ol>
-<p><b>Editing an existing entry:</b> ROD opens the selected row with Edit, checks its baseline and form values, and saves that same record. Its Labor Date is editable and verified after saving. Technician and other existing fields are preserved unless explicitly changed. Vendor labor must be edited in InfoView.</p>
-<div class="danger"><b>Save is a write boundary.</b> A timeout after Save does not mean that no line was created. Reload/recovery inspects the existing attempt rather than automatically clicking Add or Save again. Missing, multiple or mismatched results require review.</div>
-<p>The normal successful save verifies the row on the same editor page. It does <b>not</b> reload the editor or reopen the saved labor form. Exceptional verification can inspect the saved form read-only. The successful receipt is then used by Finish PM.</p>
-</section>
-<section class="page appendix"><h2>Appendix A. Close-out and alternative paths</h2>
-<h3>A7. Finish PM: exact close actions</h3>
-<ol>
-<li>Check acknowledgment and accepted identity/checklist/equipment/labor. For Initials, match the current editor's WO header/record ID to the receipt without reopening; reread the record only if outside the editor.</li>
-<li>Write the finish journal. On retry, reread the live WO and saved labor; preserve previous attempts and do not replay accepted work. Conflicts stop for review.</li>
-<li>Open <b>Review &amp; Close Work Order</b> using its exact step-path link, or reuse its preloaded tab in the optional pilot. This skips <b>Parts &amp; Expenses</b> when no changes are requested. Already-active steps are not clicked again.</li>
-<li>Set the template's explicit close-out values, including <b>Status = Closed</b> and <b>Work Order Result = Passed PM</b>, and any other supported supplied defaults.</li>
-<li>Fill completion Date and Time from the browser's local clock or the operator's valid chosen time; press Tab and read back. Future times are rejected.</li>
-<li>Check that <b>Save &amp; Close Work Order</b> is enabled, then click it <b>once</b>. Wait for the page to leave the Guided Editor.</li>
-<li>Read the saved WO independently: wait for identity, status, result and completion fields on the returned record. If InfoView returns elsewhere, follow the known record link or navigate to its verified URL once. Do not run a fresh global search.</li>
-<li>Require the exact WO/tag, <b>Closed / Passed PM</b> and the submitted completion timestamp before reporting success. The pilot also freshly verifies all saved checklist, equipment and labor data (A12). Selected unsaved values are <b>not</b> evidence of closure.</li>
-</ol>
-<h3>A8. Auto-complete, legacy paths and recovery</h3>
-<table><tr><th>Path</th><th>How it differs from the normal guided flow</th></tr>
-<tr><td>Auto-complete</td><td>Requires template approval and acknowledgment. Verifies the WO/defaults, saves checklist/equipment/labor and closes with read-back. Initials retain Registration Date, initl and their result; invalid dates stop before submission. Conflicts block replay. Optional preloaded tabs (A12) keep approvals and save order.</td></tr>
-<tr><td>Older / standalone equipment</td><td>May use <b>Save &amp; Exit</b> and classic-record read-back instead of native Next. A wizard without a newer progress receipt rereads saved details before close.</td></tr>
-<tr><td>Timeout / retry</td><td>Reloading does not prove success. Reread WO/receipts: expected closure skips a second close; an open WO requires saved-labor read-back. Equipment retries require a recorded safe failure, discarded edits and matching accepted values. Uncertain saves/conflicts stop. Auto/batch guards remain.</td></tr>
-<tr><td>Checklist load / retry</td><td>Preparation is separate from field edits; a recovered header load continues before filling answers. An older interrupted mismatch offers <b>Retry checklist</b> or <b>Keep reviewing</b>. Explicit retry reapplies reviewed results, measurements and comments, then equipment; never labor or close. Changed WO/answers require a new confirmation. Receipts stay preserved.</td></tr>
+<section class="page"><h2>10. Trying ROD and sending feedback</h2>
+<p>This section is for technicians invited to try ROD 0.1.0-beta.1. Use it after you have installed ROD from Section 2. You do not need to be a programmer. Most testers only need to use ROD, notice what happens, and send a short report.</p>
+<div class="warning"><b>Look first. Save only if you are approved to save.</b> A click can change a real InfoView record. Do not turn on Auto-complete, service-request auto-accept, or Advanced Batch PM just to make test records. Saving tests need separate written approval, one chosen work order, and a person who will check InfoView afterward.</div>
+<h3>How to try ROD</h3>
+<p>Start with the checks below. Write down the ROD version, whether you use Windows or Linux, what you clicked, what you expected, what actually happened, and the time. A screenshot helps if you first hide patient names, passwords, and other private details.</p>
+<table>
+<tr><th>What to try</th><th>What you should see</th><th>Does this change InfoView?</th></tr>
+<tr><td>Download and install</td><td>Download the matching file from the official website. Extract it to a new folder. On Windows, open <b>ROD-Windows-Preview</b> and run <b>ROD.exe</b>. On Linux, run <b>Install ROD</b>, then open ROD from the Applications menu. Only one ROD window should open.</td><td>No. This only installs ROD on your computer.</td></tr>
+<tr><td>Open and sign in</td><td>Open ROD once. Sign in with your own approved account. Confirm that ROD says the session is ready. Try Show Monitor and Hide Monitor. Close ROD and open it again.</td><td>No. This only signs in and looks.</td></tr>
+<tr><td>Assets and CM list</td><td>Look up an approved tag. Confirm the device in InfoView. Sort, scroll, select, and open a CM without saving.</td><td>No, until you choose Save.</td></tr>
+<tr><td>Service requests</td><td>Double-click the last accepted request in the top bar, and an accepted request on the dashboard. Confirm that ROD opens the matching open CM, or shows a clear message if it cannot.</td><td>No. Do not turn on auto-accept just to create test records.</td></tr>
+<tr><td>Templates</td><td>Load an approved asset tag. Compare the model and checklist with InfoView. Save a draft, read any warnings, and search the template list. Review discovered examples without approving Auto-complete.</td><td>ROD reads InfoView. Saving a template only saves it on this computer.</td></tr>
+<tr><td>Discovery</td><td>Use a small approved tag range. Pause and resume. Look at the earlier PM, then reject it or save a local draft.</td><td>ROD only reads InfoView. A saved draft stays on this computer.</td></tr>
+<tr><td>Queue</td><td>Use approved records to look at the queue, pause, skip, and review. Do not continue into a PM save unless you are approved to save.</td><td>This only changes the local queue. Read the button labels before you click.</td></tr>
+<tr><td>Saving</td><td>Only with separate written approval: use one chosen work order. Compare every field and the history before and after. Check that labor was not entered twice, and that the final status is correct.</td><td><b>Yes. This can save and close a real work order.</b></td></tr>
 </table>
-<div class="danger">Leaving ROD does not undo submitted changes. Never delete a journal to force a retry.</div>
-</section>
-<section class="page appendix"><h2>Appendix A. Timing and session storage</h2>
-<h3>A9. What can add time without another PM save</h3>
+<p>If ROD stops in the middle, or you are not sure a save finished, stop testing that record. Check InfoView, leave ROD's saved safety files alone, and report what happened. Do not keep retrying, and do not delete those files.</p>
+<h3>Where to send reports</h3>
+<p>Please send feedback, error reports, and ideas as a GitHub issue. GitHub is a website for reporting problems. A free account is enough.</p>
+<p><a href="https://github.com/xgreenrx-star/ROD/issues">https://github.com/xgreenrx-star/ROD/issues</a></p>
+<p>Look through the existing reports first so the same problem is not sent twice. Use one report for one problem or idea. If you cannot use GitHub, send the same notes to the person who invited you to the beta.</p>
+<div class="danger"><b>Do not send private information.</b> Never send passwords, saved sign-ins, ROD's private folders, full logs, backup files, or screenshots that show patient, employee, or password information. Hide work-order numbers unless you have been told it is okay to share them.</div>
+<h3>General feedback</h3>
+<p>Start the title with <b>Feedback:</b>. Please include:</p>
 <ul>
-<li><b>Lookup readiness:</b> older UI lookup versions waited for network idle (up to four seconds per call) and generic fields (up to 600 milliseconds), sometimes repeatedly. The revised path waits for the required search results, identity/status fields and related-list data instead. Other workflows still use the legacy helper; see A2 for scope.</li>
-<li><b>Editor readiness:</b> Guided Editor steps wait for the actual target control and verify WO identity before/after progression. Playwright clicks also wait for browser actionability. A helper's elapsed time includes surrounding checks and destination loading, not just the instant the click lands.</li>
-<li><b>Client overhead:</b> short-lived Python startup, serialized job delivery and frontend polling add time around the browser operation. Normal equipment/labor result polling is approximately 100 milliseconds; initial lookup polling is approximately 500 milliseconds.</li>
-<li><b>Session storage:</b> earlier daemon versions take a full Playwright storage snapshot after each job before replying. In the investigated Playwright version, this can create a temporary hidden page and visit previously used origins to collect local storage. It is not another independently authenticated browser or a PM-processing tab.</li>
+<li>The ROD version, Windows or Linux, and how you installed it.</li>
+<li>What you were trying to do.</li>
+<li>What worked well, what was confusing, and what you expected instead.</li>
+<li>Whether this is about download, install, daily use, or the manuals.</li>
 </ul>
-<div class="warning"><b>Session refresh:</b> only sign-in or reauthentication takes a full snapshot. Browser jobs save changed cookies and retain the sign-in local storage. Periodic full snapshots after replies were removed because they could delay the next job even after ROD reported the first one complete. If a labor list read times out, use <b>Reload labor</b>; the read did not create an entry. Do not restart the browser worker during a pending write.</div>
-<h3>A10. Measured example: do not compare unlike operations</h3>
-<p>One observed guided PM on 11 December 2026 took approximately 29 seconds from Equipment acceptance to usable ROD Labor. The record had ten checklist rows and no requested equipment tags. Identifiers are omitted here.</p>
-<table><tr><th>Work inside that acceptance</th><th>Observed elapsed time</th></tr>
-<tr><td>Open PM Guided Editor</td><td>9.1 s</td></tr>
-<tr><td>Remaining checklist work and transition to Equipment</td><td>5.1 s</td></tr>
-<tr><td>Equipment processing, including Equipment-to-Labor navigation</td><td>10.1 s</td></tr>
-<tr><td>Equipment client / daemon / UI overhead</td><td>2.1 s</td></tr>
-<tr><td>Separate request to load ROD Labor</td><td>2.1 s</td></tr></table>
-<p><b>Equipment-to-Labor navigation alone was 3.57 s, already included in the 10.1 s above.</b> Do not add it again. This bundled operation is not equivalent to a human's Next click on an already-filled Equipment screen. The remaining live discrepancy was not conclusively diagnosed; server response, click readiness and helper work must be distinguished rather than assumed.</p>
-</section>
-<section class="page appendix"><h2>Appendix A. IT support evidence</h2>
-<h3>A11. Evidence IT should collect</h3>
-<p>Owned tabs emulate focus to stay responsive while minimized, without showing the window or forcing clicks. Setup failures stop the job. Lookup and Finish/labor refresh this setup in an existing controller; the general job hook requires a safe daemon restart. Native Windows behavior still needs validation.</p>
-<p>Lightning dropdowns with active option identities use native Arrow Up/Down / Enter, waiting for each focus change and the accepted value. Options are scoped to their list; delayed updates are not mistaken for failure. Disabled, unreachable or mismatched values remain errors. Other dropdowns retain exact-option clicks.</p>
+<h3>Error reports</h3>
+<p>Start the title with <b>Error:</b>. A useful report is one someone else can follow. Please include:</p>
 <ul>
-<li>Record the build/package, operating system, browser version, daemon start/restart state, controlled tab, target WO, action and approximate start/end time. Compare matched workflow boundaries; never close the same live WO twice as a benchmark.</li>
-<li><code>logs/rod.log</code> records frontend operation boundaries. <code>logs/pm_performance.jsonl</code> records per-operation totals, phases, main-frame navigation and new-page counts. Filter by the intended WO and time; local test fixtures can also produce entries.</li>
-<li>Phase durations are inclusive and can overlap. New-page/navigation counters apply within their measured operation; post-job storage work can occur outside it. These counters are not a complete count of every browser page over its lifetime.</li>
-<li>Finer timings separate <code>editor_entry_click</code>, <code>editor_next_click</code>, <code>editor_destination_wait</code>, <code>editor_verify</code> and <code>equipment_used_selection</code>. Lookup now records <code>lookup_search_results</code> and <code>lookup_record_ready</code>, alongside Home fallback and chosen-WO loading. Older runs retain their original phases.</li>
-<li>Guided receipts: <code>logs/manual_pm_progress/&lt;WO&gt;.json</code>; labor attempts: <code>logs/labor_attempts/&lt;WO&gt;.json</code>; finish attempts: <code>logs/manual_pm_runs/&lt;WO&gt;.json</code>; Auto-complete attempts: <code>logs/auto_pm_runs/&lt;WO&gt;.json</code>.</li>
+<li>The ROD version, and whether you use Windows or Linux.</li>
+<li>The screen, button, or menu, such as PM, CM, Assets, Template Editor, queue, dashboard, or Settings.</li>
+<li>The steps in order, what you expected, and what ROD actually did or said.</li>
+<li>Whether you clicked Save, Accept / Next, Finish, Auto-complete, or any other save button.</li>
+<li>What the work order looked like in InfoView before and after, if you are allowed to share that.</li>
+<li>Whether ROD or the InfoView browser was still working when the problem appeared.</li>
+<li>A screenshot of the ROD message, with private details hidden.</li>
 </ul>
-<p class="small"><b>Privacy:</b> share only approved, redacted evidence through an authorized support channel. Journals and ordinary logs can contain operational identifiers and entered notes. Performance records omit page contents, credentials, request bodies and labor notes, but still contain WO identifiers. Do not send <code>private/</code>, cookies, session exports, browser profiles or unredacted screenshots.</p>
-<p><b>Pilot evidence:</b> record whether the optional setting was enabled. Its extra phases are <code>parallel_preload</code>, <code>parallel_next_acknowledgement</code> and <code>parallel_verify_all</code>. Preloading adds tabs and final reads; measure the entire operation, not only a quicker transition. See the exact sequence on the next page.</p>
-</section>
-<section class="page appendix"><h2>Appendix A. Parallel-tab PM / Initial pilot</h2>
-<h3>A12. Preload together; save in order</h3>
-<p>A successful operator trial showed that separate PM-step tabs can work when saved in order. ROD now provides an <b>optional, off-by-default pilot</b>, not a replacement for the normal single-editor path. Independent tabs can contain stale data, so fresh verification remains mandatory.</p>
-<p><b>Enable:</b> open <b>Settings → EXPERIMENTAL PM PILOT</b>, select <b>Preload PM / Initial steps in parallel tabs (pilot)</b> and confirm. Applies to new manual PMs / Initials and their Auto-complete runs, not CM, discovery or Advanced Batch PM. Approvals and final acknowledgments remain required.</p>
+<p>If you are not sure a save finished, say that in the first sentence. Do not keep retrying just to get a cleaner error.</p>
+<h3>Ideas for new features</h3>
+<p>Start the title with <b>Feature:</b>. Please include:</p>
+<ul>
+<li>The job you are trying to finish in InfoView or ROD.</li>
+<li>What ROD does today, and the change you want.</li>
+<li>Who would use it, and how often.</li>
+<li>Whether the idea only changes ROD's screens, or would also create, save, or close InfoView records.</li>
+<li>Any safety worry, such as a step that could hide an uncertain save.</li>
+</ul>
+<h3>If you want to send a code change</h3>
+<p>Most beta testers do not need this. Feedback and error reports are enough. If you do write code, the public ROD website holds the downloads and manuals. The program itself is in a private project, so you need an invitation before you can download it or send a change.</p>
 <ol>
-<li><b>Preload together.</b> Equipment acceptance starts four owned tabs in the existing browser. Verify each WO header and required controls, not full-page completion. No new browser/session is started.</li>
-<li><b>Use native navigation.</b> After all headers match, click each target path option. Allow and verify InfoView's normal checklist navigation autosaves of existing answers. No metadata switch or bootstrap reload. Only owned tabs may autosave during navigation; equipment, labor, close and unknown writes still stop setup.</li>
-<li><b>Collect reviewed changes locally.</b> Checklist/equipment acceptance, labor Next, additional lines, edits and removals are staged until Finish; native setup autosaves save existing InfoView answers only. Back and shared template defaults remain available. Accepted local drafts survive restart.</li>
-<li><b>At Finish, save in order.</b> Fill Checklist and click Next; require its successful server acknowledgment, then use the ready Equipment tab without waiting for the old destination. Preserve equipment and save changes with the exact-WO acknowledgment; skip redundant saves. Save labor in order with durable verification. Initials retain <b>initl</b> / <b>Registration Date</b> defaults. Staged deletions retain the creator/open-WO checks.</li>
-<li><b>Check before closing.</b> Freshly reread all checklist results/values/comments, exact equipment and labor IDs, plus every saved labor line's identity, hours, work, rate and date. A mismatch stops before close. Then submit the preloaded Review tab. An old prerequisite warning alone is not a failure; actual submission errors still stop progress.</li>
-<li><b>Confirm InfoView closure.</b> Reread Closed, <b>Passed PM</b> or <b>Passed – Incoming Inspection</b>, and completion time. Auto-complete retains full post-close read-back. On interruption, recheck saved data; never duplicate confirmed labor or blindly repeat pages. Reopening submitted work returns to Finish. Only owned tabs are closed.</li>
+<li>If you do not have access, send a GitHub report titled <b>Code:</b> and describe the change, or ask the person who invited you. Do not put passwords in the report.</li>
+<li>After you are invited, download the private project and make your change on a separate copy, using the branch you were given. Keep the change to one problem or one feature.</li>
+<li>Do not include private folders, logs, real settings, browser data, passwords, or InfoView sign-in files.</li>
+<li>Test with sample records or other approved records. Do not save live InfoView changes as part of an unasked-for code change.</li>
+<li>Send the change back for review. Say what was wrong, what you changed, how you tested it, and what risk remains. Do not replace the public downloads or publish a new website unless the owner asks you to.</li>
+<li>If you can prepare the change but cannot send it for review, attach it to a <b>Code:</b> report on the public ROD site, with private details removed.</li>
 </ol>
-<p><b>Checklist speed policy:</b> requested N/A leaves blank / --None-- / -NONE- and existing N/A alone. Pass changes blank/N/A; N/A clears Pass or Fail. Measurements, comments and explicit clears remain verified. Sequential navigation waits for both the selected step and its controls, preventing a second Next when Equipment appears before its path highlight. An already-correct equipment-used Yes/No is left alone.</p>
-<div class="danger"><b>No concurrent browser editing.</b> Turning the pilot off does not discard staged inputs or undo saves. Missing/mismatched receipts stop explicitly. Existing sequential attempts and older pilots retain their history.</div>
-<p class="small"><b>Validation limit:</b> isolated fixtures cover staged multi-line edits, overlapping loads, ordered saves, interruptions and mismatches. Finish must complete under 10 seconds despite 30-second old-tab destination delays. This is not a live speed claim; no live PM was changed. Windows ZIPs were not rebuilt.</p>
-<p class="small">End of guide. Parallel sequence reviewed 15 December 2026. Revalidate for each build and after InfoView changes.</p>
+<p>A code change must keep InfoView as the official record, keep the current safety checks, and must not repeat a save when the result is uncertain. A change that skips those checks will not be accepted.</p>
+</section>
+<section class="page"><h2>11. If something goes wrong</h2>
+<table>
+<tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>No saved template</td><td>Use Create a template, or find the item in Review queue. Load the asset checklist, review it, and save a draft on this computer. Retry the PM only on purpose.</td></tr>
+<tr><td>Template needs review</td><td>Hover over the template to see the problems. Check Pass or N/A, equipment, labor, and close-out. Manual ready and Auto approved are not the same thing.</td></tr>
+<tr><td>Equipment not found</td><td>Check the exact tag and that the InfoView record is active. If the match is missing or unclear, ROD stops that PM. Do not pick a guessed asset.</td></tr>
+<tr><td>A service request will not open a work order</td><td>Confirm you are signed in, finish other work, and check that the request is linked to an open CM. ROD shows the error.</td></tr>
+<tr><td>Timeout or failed save</td><td>Check InfoView and ROD's saved safety record. The save may have finished. Do not retry right away, delete the safety record, or assume it worked.</td></tr>
+<tr><td>Login required</td><td>Sign in again in ROD's browser. Check any save that was in progress before you retry. An uncertain service-request accept stays blocked until someone reviews it.</td></tr>
+<tr><td>Windows will not start</td><td>Confirm Edge is installed, the download was fully extracted, and you opened <b>ROD.exe</b> from the <b>ROD-Windows-Preview</b> folder. Send the Windows message as an error report.</td></tr>
+<tr><td>Linux install will not start</td><td>Extract the download again, open the <b>ROD-Linux</b> folder, and try <b>Install ROD</b> again. If ROD later cannot keep you signed in, check that the computer's password store is available. Send the installer message as an error report.</td></tr>
+</table>
+<h3>Backup and restore</h3>
+<p>In Settings, <b>Export backup</b> saves your local ROD settings in a locked file. You choose a passphrase. That passphrase cannot be recovered, so keep it somewhere safe. The InfoView sign-in is not included. Restore checks the backup, saves a copy of the current data, and then closes ROD. Keep backups locked and private. Do not replace ROD's working files by hand.</p>
+<p>Settings and logs can include work or personal information. Do not share another person's private ROD folders, logs, queue, service-request history, or settings as a sample.</p>
+<p class="small">This is a beta guide. Please send install or usage problems using Section 10.</p>
+</section>
+<section class="page appendix" id="pm-automation"><h2>Appendix A. What ROD does during a PM</h2>
+<p>This appendix is optional. It explains, in everyday language, what ROD does in InfoView when you process a PM. You do not need it for daily work. The steps in Sections 5 and 6 are enough.</p>
+<div class="warning">Updating this manual does not update the ROD program already on your computer. If something looks different, write down the ROD version you installed.</div>
+<h3>The InfoView browser</h3>
+<p>ROD opens one InfoView browser and keeps it signed in. On Windows that browser is Edge. On Linux it is ROD's own browser. The browser usually stays out of the way unless you choose <b>Show Monitor</b>.</p>
+<p>ROD does not open a new browser for every PM. It reuses the signed-in browser. That browser can still change pages as it searches and opens records.</p>
+<div class="danger"><b>Do not click around in the InfoView browser while ROD is working.</b> Do not search, edit, save, close tabs, or sign out there during a ROD step. Show Monitor lets you watch. It does not make it safe to edit at the same time. If you did work in InfoView by hand, let ROD check the work order again before you continue.</div>
+<h3>What each button does</h3>
+<table>
+<tr><th>What you click in ROD</th><th>What happens in InfoView</th></tr>
+<tr><td>Process a tag or work order</td><td>ROD searches and reads the record. It does not save the PM.</td></tr>
+<tr><td>Checklist Accept / Next</td><td>ROD opens the Equipment screen. The checklist answers are still only on this computer.</td></tr>
+<tr><td>Equipment Accept / Next</td><td>ROD opens the InfoView PM editor, enters the checklist and equipment, and moves to Labor.</td></tr>
+<tr><td>Labor Accept</td><td>ROD adds or edits the labor line, saves it, and checks that the line is there.</td></tr>
+<tr><td>Finish Accept</td><td>ROD closes the work order, then reads it again to confirm the close.</td></tr>
+</table>
+</section>
+<section class="page appendix"><h2>Appendix A. Finding the asset and work order</h2>
+<p>When you enter a tag, ROD uses the InfoView search box, usually at the top right. It types the full tag and waits for the matching result. Then it opens that device and reads the related work orders.</p>
+<p>If more than one open work order is found, ROD asks you to choose. It does not guess. After you choose, ROD opens that work order and checks the work-order number, tag, status, and type.</p>
+<p>If you enter a work-order number instead of a tag, ROD searches for that number and checks that the opened record is the same one.</p>
+<p>If InfoView is slow, ROD waits and may try the lookup again, up to three times. <b>Waiting for InfoView (try 1 of 3)</b> means this is the first try. It does not mean the first try already failed.</p>
+<p>If ROD cannot find an open work order, or the record does not match, it should stop and tell you. Check the tag in InfoView. Do not keep processing a blank or incomplete card.</p>
+</section>
+<section class="page appendix"><h2>Appendix A. Checklist, equipment, and labor</h2>
+<p>When the checklist first opens, your answers are still only in ROD. Choosing Pass, N/A, or Fail does not save them to InfoView yet. Checklist <b>Accept / Next</b> opens the Equipment screen.</p>
+<p>Equipment <b>Accept / Next</b> is the step that starts saving. ROD opens the InfoView PM editor, enters the reviewed checklist, moves to Test Equipment, enters the equipment, and then moves to Labor. That is more work than a person clicking Next on a page that is already filled in, so it can take a little while.</p>
+<p>ROD checks the work order before and after those steps. It keeps existing equipment and adds only the tags you reviewed. If a tag is missing, duplicated, or unclear, or if all five slots are full, ROD stops.</p>
+<p>On Labor, ROD reads the lines already saved. If you add a new line, it enters hours, work performed, rate, and date, then saves and checks that the new line is there. If you edit a line, it changes that same line. Vendor labor has to be edited in InfoView.</p>
+<div class="danger"><b>After Save, a timeout does not mean the labor line was not created.</b> Check InfoView before you add labor again. ROD will not click Save a second time on its own.</div>
+</section>
+<section class="page appendix"><h2>Appendix A. Closing the PM</h2>
+<p>At Finish, ROD checks that the checklist, equipment, and labor were accepted. Then it opens Review and Close, sets the close-out values, and clicks <b>Save &amp; Close Work Order</b> once.</p>
+<p>ROD then reads the work order again. It reports success only if the same work order and tag are Closed, the result is Passed PM or Passed – Incoming Inspection, and the completion time matches. Seeing your unsaved choices on the screen is not proof that InfoView closed the work order.</p>
+<p>If the close is not confirmed, check InfoView. If the work order is already closed with the expected result, ROD should not close it again. If it is still open, ROD checks the saved labor before it continues. It does not repeat checklist, equipment, or labor that already saved.</p>
+<div class="danger">Leaving ROD does not undo a save that already went to InfoView. Never delete ROD's saved safety files to force a retry.</div>
+<h3>Auto-complete and the optional extra tabs</h3>
+<p>Auto-complete uses the same save steps, but only after the template is approved and you accept the warning. It still checks the work order and the saved result.</p>
+<p>The optional extra-tab setting is off unless you turn it on in Settings. If it is on, ROD opens the PM steps in extra tabs and still saves them in order at Finish. Leave this setting off unless you were asked to try it. Do not edit those InfoView tabs by hand while ROD is working.</p>
+<p class="small">End of guide. Please send questions or problems using Section 10.</p>
 </section></body></html>

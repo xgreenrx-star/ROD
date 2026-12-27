@@ -1,7 +1,10 @@
-# ROD 0.1.0-beta.1
+# ROD downloads and documentation
 
-Early beta. Experimental.
+This is the public distribution repository for ROD, a desktop companion for Philips InfoView. It hosts the website, user manuals, and screenshots. Its GitHub Releases hold the Windows and Linux installer downloads. ROD is currently an experimental early beta.
 
-Open the ROD website for downloads, manuals, and screenshots:
+- [ROD website](https://xgreenrx-star.github.io/ROD/)
+- [Windows and Linux downloads](https://github.com/xgreenrx-star/ROD/releases)
+- [User and beta tester manual](https://xgreenrx-star.github.io/ROD/manuals/ROD_Manual.html)
+- [Report a problem or send beta feedback](https://github.com/xgreenrx-star/ROD/issues) (omit credentials and work-order data)
 
-https://xgreenrx-star.github.io/ROD/
+Application source and development work live in [ROD4InfoView](https://github.com/xgreenrx-star/ROD4InfoView), a separate private repository. This repository does not contain the application source.
