@@ -14,15 +14,16 @@
         <img src="images/rod_icon.png" alt="ROD logo">
         <div>
           <h1>ROD</h1>
-          <p class="version">Version 0.1.0-beta.1 · Early beta · Experimental</p>
-          <p class="lead">Requests, Operations &amp; Documentation. A simpler way to enter biomedical work in Philips InfoView.</p>
+          <p class="version">0.1.0-beta.1 · Early beta</p>
+          <p class="lead">Enter work orders in Philips InfoView with less retyping.</p>
         </div>
       </div>
       <div class="nav">
         <a href="#download">Download ROD</a>
-        <a href="#manuals">Open the manuals</a>
-        <a href="#why">Why ROD</a>
-        <a href="#screens">See screenshots</a>
+        <a href="#manuals">Manuals</a>
+        <a href="#why">What ROD does</a>
+        <a href="#screens">Screenshots</a>
+        <a href="roadmap.html">Tablet plans</a>
         <a href="https://xgreenrx-star.github.io/VisualGasic/">Built with VisualGasic</a>
       </div>
     </div>
@@ -31,29 +32,36 @@
   <section id="download">
     <div class="wrap">
       <h2>Download and install</h2>
-      <p>ROD 0.1.0-beta.1 is an early beta and is experimental. Choose the computer you use.</p>
+      <p>Ask your shop before using ROD with real work orders. Start by signing in with your own account and looking up an approved record. ROD can change real records, so don't save anything just to try it out.</p>
       <div class="downloads">
         <article class="download">
           <h3>Windows</h3>
           <p>For a Windows PC with Microsoft Edge already installed.</p>
-          <p><a class="button primary" href="https://github.com/xgreenrx-star/ROD/releases/latest/download/ROD-0.1.0-beta.1-Windows-x86_64.zip">Download ROD 0.1.0-beta.1 for Windows</a></p>
+          <p><a class="button primary" href="https://github.com/xgreenrx-star/ROD/releases/latest/download/ROD-0.1.0-beta.1-Windows-x86_64.zip">Download for Windows</a></p>
           <ol class="steps">
             <li>Download the ZIP file.</li>
-            <li>Right-click the ZIP and choose Extract All.</li>
-            <li>Open the extracted folder and double-click <b>ROD.exe</b>.</li>
+            <li>Right-click the ZIP, choose <b>Extract All</b>, and pick a new folder.</li>
+            <li>Open <b>ROD-Windows-Preview</b> and double-click <b>ROD.exe</b>. Keep the extracted files together.</li>
           </ol>
-          <p class="note">Windows support is still being checked on real Windows PCs. Use it for evaluation, and keep InfoView as the record you verify.</p>
+          <p class="note">The Windows download is still being tested.</p>
         </article>
         <article class="download">
           <h3>Linux</h3>
           <p>For a 64-bit Linux desktop.</p>
-          <p><a class="button primary" href="https://github.com/xgreenrx-star/ROD/releases/latest/download/ROD-0.1.0-beta.1-Linux-x86_64.zip">Download ROD 0.1.0-beta.1 for Linux</a></p>
+          <p><a class="button primary" href="https://github.com/xgreenrx-star/ROD/releases/latest/download/ROD-0.1.0-beta.1-Linux-x86_64.zip">Download for Linux</a></p>
           <ol class="steps">
             <li>Download the ZIP file and extract it.</li>
-            <li>Open the ROD-Linux folder.</li>
-            <li>Double-click <b>Install ROD</b>. If asked, choose Run.</li>
-            <li>Open ROD from the Applications menu.</li>
+            <li>Open the <b>ROD-Linux</b> folder.</li>
+            <li>Double-click <b>Install ROD</b>. If asked, choose <b>Run</b> or <b>Allow Launching</b>.</li>
+            <li>Open <b>ROD</b> from the Applications menu.</li>
           </ol>
+        </article>
+        <article class="download planned">
+          <p class="badge">Planned</p>
+          <h3>Android tablet</h3>
+          <p>There's no Android download yet. The plan is to let you scan tags and look up work orders on rounds.</p>
+          <p><a class="button secondary" href="roadmap.html">Read the tablet plan</a></p>
+          <p><a href="https://github.com/xgreenrx-star/ROD/issues">Tell us if your shop would use Android tablets</a></p>
         </article>
       </div>
     </div>
@@ -62,17 +70,16 @@
   <section id="manuals">
     <div class="wrap">
       <h2>Manuals</h2>
-      <p>Start with the user manual. The overview is a shorter introduction.</p>
       <div class="cards">
         <article class="card">
           <h3>User and beta tester manual</h3>
-          <p>Plain-language steps for daily ROD work, plus download, install, testing, and how to send feedback.</p>
-          <p><a class="button secondary" href="manuals/ROD_User_and_Beta_Tester_Manual.pdf">Open the PDF manual</a></p>
-          <p><a href="manuals/ROD_Manual.html">Open the web manual</a></p>
+          <p>Install ROD, sign in, enter a work order, or report a problem.</p>
+          <p><a class="button secondary" href="manuals/ROD_Manual.html">Read the manual online</a></p>
+          <p><a href="manuals/ROD_User_and_Beta_Tester_Manual.pdf">Open the PDF manual</a></p>
         </article>
         <article class="card">
           <h3>ROD overview</h3>
-          <p>A short introduction to what ROD is for.</p>
+          <p>A one-page introduction you can share with your shop.</p>
           <p><a class="button secondary" href="manuals/ROD_overview.pdf">Open the overview</a></p>
         </article>
       </div>
@@ -81,54 +88,39 @@
 
   <section id="why">
     <div class="wrap">
-      <h2>Why use ROD instead of InfoView alone?</h2>
-      <p>InfoView stays the system of record. ROD sits in front of it so routine documentation takes fewer screens, less retyping, and fewer missed steps. The technician still does the physical work and still checks that the saved record is true.</p>
+      <h2>What ROD does</h2>
+      <p>Do the work on the device first. Then use ROD to enter preventive maintenance (PM) or corrective maintenance (CM) in InfoView. InfoView is still the official record.</p>
       <div class="cards">
         <article class="card">
-          <h3>Faster data entry</h3>
-          <p>Reviewed model defaults fill the checklist, equipment, labor, and close-out. The same answers do not have to be typed again for every similar asset.</p>
+          <h3>Reuse PM templates</h3>
+          <p>Start with saved answers for the device model. Check the checklist, test equipment, and labor against the work you did before you save.</p>
         </article>
         <article class="card">
-          <h3>Fewer entry errors</h3>
-          <p>ROD checks the work order, saved labor, and closed status before it reports success. Ambiguous or incomplete items stop for review instead of being guessed.</p>
+          <h3>Check what saved</h3>
+          <p>ROD checks InfoView before it reports that a work order closed. If a save isn't confirmed, check that exact work order in InfoView before trying again.</p>
         </article>
         <article class="card">
-          <h3>Easier navigation</h3>
-          <p>Scan or type a tag, then move through Checklist, Equipment, Labor, and Close in one guided path. Asset details and work-order history are on one screen.</p>
+          <h3>Find the right work order</h3>
+          <p>Scan or type an asset tag to find work orders. If more than one matches, choose the one you worked on.</p>
         </article>
         <article class="card">
           <h3>Scan the next asset</h3>
-          <p>For a run of matching PMs, Quick Scan queues the next tag while ROD finishes the current record. Items that need a person stay visible.</p>
+          <p>Quick Scan lets you line up tags for PMs. With Auto-complete on, ROD can save and close matching work orders. Leave it off while you're learning.</p>
         </article>
       </div>
 
-      <h3>The same Passed PM, with less repetition</h3>
-      <p class="note">This comparison describes the usual screens and decisions. It is not a timed study.</p>
-      <table>
-        <thead>
-          <tr><th>Step</th><th>InfoView alone</th><th>ROD</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Find the work</td><td>Search the asset, then find and open the correct PM.</td><td>Scan or type the tag. Choose the work order only if more than one is eligible.</td></tr>
-          <tr><td>Checklist</td><td>Open the checklist and enter each result.</td><td>Review the saved defaults and change only what is different.</td></tr>
-          <tr><td>Equipment</td><td>Open Test Equipment Used and look up each tag.</td><td>Confirm the equipment already filled from the template.</td></tr>
-          <tr><td>Labor</td><td>Open Labor and type hours, work, rate, and date.</td><td>Review the draft, change the date or notes if needed, then save.</td></tr>
-          <tr><td>Close</td><td>Open Review and Close and enter the close-out fields.</td><td>Review Finish PM and accept the close.</td></tr>
-          <tr><td>Next asset</td><td>Repeat the same navigation and typing.</td><td>Scan the next tag. Routine matches can continue while exceptions wait for review.</td></tr>
-        </tbody>
-      </table>
-      <p>ROD does not perform maintenance, replace required testing, or remove the need to inspect InfoView when a save result is uncertain.</p>
+      <p>For a PM you enter by hand, ROD takes you through Checklist, Equipment, Labor, and Finish PM. <b>Some steps save before Finish PM.</b> See <a href="manuals/ROD_Manual.html#pm-automation">when ROD saves to InfoView</a>.</p>
     </div>
   </section>
 
   <section id="screens">
     <div class="wrap">
       <h2>Screenshots</h2>
-      <p class="note">These are real ROD screens. The records shown are fictional demonstration data.</p>
+      <p class="note">These screens show sample work orders.</p>
       <div class="shots">
         <figure>
           <img class="shot" src="images/main.png" alt="ROD main PM screen with tag entry, Process, and Review queue">
-          <figcaption>Main screen: scan a tag, process the work order, and see items that need review.</figcaption>
+          <figcaption>Main screen: scan a tag and choose Process to look up the work order.</figcaption>
         </figure>
         <figure>
           <img class="shot" src="images/03_quick_scan.png" alt="ROD Quick Scan with Auto-complete enabled and a visible caution">
@@ -136,7 +128,7 @@
         </figure>
         <figure>
           <img class="shot" src="images/pm-checklist.png" alt="Guided Pass PM checklist with Pass, N/A, and Fail buttons">
-          <figcaption>Guided checklist: review each result before Accept / Next.</figcaption>
+          <figcaption>Checklist: check each answer against the work you did.</figcaption>
         </figure>
         <figure>
           <img class="shot" src="images/07_labor.png" alt="ROD labor step with date, hours, work performed, and Save plus New Labor">
@@ -144,15 +136,15 @@
         </figure>
         <figure>
           <img class="shot" src="images/02_templates.png" alt="PM Template Editor with model library and checklist defaults">
-          <figcaption>Template Editor: prepare a model once, then reuse it only after review.</figcaption>
+          <figcaption>Template Editor: save the usual entries for a device model.</figcaption>
         </figure>
         <figure>
           <img class="shot" src="images/08_assets.png" alt="ROD asset workspace with device details, location, and work-order history">
-          <figcaption>Assets: device, location, and work-order history without hunting through InfoView screens.</figcaption>
+          <figcaption>Assets: see device details, location, and work-order history.</figcaption>
         </figure>
         <figure>
           <img class="shot" src="images/cm-editor.png" alt="ROD CM guided editor">
-          <figcaption>CM editor: requester, problem, equipment, labor, and review in one guided window.</figcaption>
+          <figcaption>CM editor: enter the problem, equipment, and labor.</figcaption>
         </figure>
         <figure>
           <img class="shot" src="images/09_dashboard.png" alt="ROD Today dashboard with accepted requests, closed PMs, and items needing review">
@@ -164,7 +156,7 @@
 
   <footer>
     <div class="wrap">
-      <p>ROD 0.1.0-beta.1 is an early beta and is experimental. InfoView remains the system of record.</p>
+      <p>Found a problem? <a href="manuals/ROD_Manual.html#feedback">See how to report it without sharing private details.</a></p>
     </div>
   </footer>
 </body>

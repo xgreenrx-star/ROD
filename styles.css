@@ -53,6 +53,17 @@ section { padding: 36px 0; }
   margin: 0;
 }
 .download h3 { margin-top: 0; }
+.download.planned { background: #f7fbfd; }
+.badge {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff1d2;
+  color: #7a4b00;
+  font-size: 14px;
+  font-weight: 700;
+}
 .note, figcaption, .small { color: var(--muted); font-size: 15px; }
 table { width: 100%; border-collapse: collapse; background: white; }
 th, td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
