@@ -1,0 +1,27 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.700
+On the PM tab, leave Auto-complete off.
+Enter the tag and choose Process. This only looks up the work order.
+
+00:00:06.700 --> 00:00:11.600
+Check the work order, tag, and model. Choose Pass to open Checklist.
+
+00:00:11.600 --> 00:00:19.900
+Check each answer against the work you did.
+Accept / Next opens Equipment without saving the checklist yet.
+
+00:00:19.900 --> 00:00:26.000
+Enter any test equipment you used. None was used here.
+On a real order, Accept / Next starts saving the checklist and equipment.
+
+00:00:26.000 --> 00:00:32.000
+On Labor, check the date, hours, notes, and rate.
+Don't add a second entry if your labor is already there.
+
+00:00:32.000 --> 00:00:36.100
+On a real order, Accept / Next can save labor before Finish PM.
+
+00:00:36.100 --> 00:00:43.650
+Review the result and completion time on Finish PM.
+This demo stops here. Nothing was sent to InfoView.
