@@ -69,6 +69,9 @@ table { width: 100%; border-collapse: collapse; background: white; }
 th, td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
 th { background: #e7f1f6; }
 img.shot { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.demo { max-width: 920px; }
+.demo video { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--navy); }
+.demo figcaption { margin-top: 10px; }
 .shots { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 ol.steps { padding-left: 22px; }
 footer { padding: 24px 0 40px; color: var(--muted); }
