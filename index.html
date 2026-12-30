@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ROD 0.1.0-beta.1 for InfoView</title>
+  <title>ROD 0.1.0-beta.2 for InfoView</title>
   <link rel="icon" href="images/rod_icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -14,12 +14,14 @@
         <img src="images/rod_icon.png" alt="ROD logo">
         <div>
           <h1>ROD</h1>
-          <p class="version">0.1.0-beta.1 · Early beta</p>
+          <p class="version">0.1.0-beta.2 · Early beta</p>
           <p class="lead">Enter work orders in Philips InfoView with less retyping.</p>
         </div>
       </div>
       <div class="nav">
         <a href="#download">Download ROD</a>
+        <a href="#batch">Batch closing</a>
+        <a href="#new">What's new</a>
         <a href="#demo">Watch the demos</a>
         <a href="#manuals">Manuals</a>
         <a href="#why">What ROD does</a>
@@ -38,7 +40,7 @@
         <article class="download">
           <h3>Windows</h3>
           <p>For a Windows PC with Microsoft Edge already installed.</p>
-          <p><a class="button primary" href="https://github.com/xgreenrx-star/ROD/releases/latest/download/ROD-0.1.0-beta.1-Windows-x86_64.zip">Download for Windows</a></p>
+          <p><a class="button primary" href="https://github.com/xgreenrx-star/ROD/releases/latest/download/ROD-0.1.0-beta.2-Windows-x86_64.zip">Download for Windows</a></p>
           <ol class="steps">
             <li>Download the ZIP file.</li>
             <li>Right-click the ZIP, choose <b>Extract All</b>, and pick a new folder.</li>
@@ -49,7 +51,7 @@
         <article class="download">
           <h3>Linux</h3>
           <p>For a 64-bit Linux desktop.</p>
-          <p><a class="button primary" href="https://github.com/xgreenrx-star/ROD/releases/latest/download/ROD-0.1.0-beta.1-Linux-x86_64.zip">Download for Linux</a></p>
+          <p><a class="button primary" href="https://github.com/xgreenrx-star/ROD/releases/latest/download/ROD-0.1.0-beta.2-Linux-x86_64.zip">Download for Linux</a></p>
           <ol class="steps">
             <li>Download the ZIP file and extract it.</li>
             <li>Open the <b>ROD-Linux</b> folder.</li>
@@ -68,10 +70,74 @@
     </div>
   </section>
 
+  <section id="batch">
+    <div class="wrap">
+      <h2>Close a whole batch of PMs</h2>
+      <p>InfoView makes you close PMs one at a time. When a vendor services a group of devices and sends one field service report (FSR), that means opening and finishing every work order by hand. ROD's <b>Batch PM</b> lets you describe once how each work order should look when it's done. ROD then goes through the list, adds what each work order is missing, and checks every save.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Close the whole list</h3>
+          <p>Paste the work-order numbers or load a CSV. Choose an outcome such as <b>Closed / Passed PM - By Vendor</b>, then add the labor once. ROD adds it to each work order.</p>
+        </article>
+        <article class="card">
+          <h3>Attach the FSR to every work order</h3>
+          <p>Pick the FSR or other files once. ROD uploads them to every work order and sets <b>Attached checklist or vendor FSR?</b> to Yes.</p>
+        </article>
+        <article class="card">
+          <h3>Vendor test equipment</h3>
+          <p>Choose <b>Vendor test equipment</b> when the vendor's report is the proof. InfoView expects this for an FSR.</p>
+        </article>
+        <article class="card">
+          <h3>Finish only what's missing</h3>
+          <p>Some work orders may already be partly done. If one already has the same labor, file, equipment, comments, or status, ROD leaves it as is and doesn't add it twice.</p>
+        </article>
+      </div>
+      <article class="demo-workflow">
+        <h3>Batch closing demo</h3>
+        <p>This offline demo uses five fictional work orders and simulated saves. It doesn't connect to InfoView or close anything.</p>
+        <figure class="demo">
+          <video controls playsinline preload="none" poster="videos/rod-batch-demo.jpg" aria-label="ROD batch PM closing demo">
+            <source src="videos/rod-batch-demo.mp4" type="video/mp4">
+            <track kind="captions" src="videos/rod-batch-demo.en.vtt" srclang="en" label="English" default>
+          </video>
+          <figcaption>Two of these work orders were partly done, so ROD added only what was missing.</figcaption>
+        </figure>
+        <p class="note"><a href="videos/rod-batch-demo.mp4">Open or download the batch video</a></p>
+        <details>
+          <summary>Read the batch closing walkthrough</summary>
+          <ol class="steps">
+            <li>Choose <b>Advanced PM → Batch PM Status Change</b>. Paste the work orders, one per line, or choose <b>Load CSV…</b>.</li>
+            <li>Under <b>Outcome for each WO</b>, choose how they should end, for example <b>Closed / Passed PM - By Vendor</b>.</li>
+            <li>On <b>Test equipment</b>, choose <b>Vendor test equipment</b> for a vendor FSR.</li>
+            <li>On <b>Labor</b>, add technician or vendor labor. Enter the hours for each work order, not a total.</li>
+            <li>On <b>Completion &amp; comments</b>, choose <b>Attach FSR or other files to work orders…</b>. The same files go on every work order.</li>
+            <li>On <b>Review &amp; process</b>, check how each work order will look, choose <b>START BATCH…</b>, and confirm.</li>
+            <li>On <b>Results</b>, each work order shows what was added and what was already there. ROD saves a CSV report.</li>
+          </ol>
+          <p>If a work order stops partway, choose <b>Re-check and finish…</b>. ROD reads it again and finishes only what's still missing. See <a href="manuals/ROD_Manual.html#batch">Close a batch of PMs</a> in the manual.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section id="new">
+    <div class="wrap">
+      <h2>What's new in 0.1.0-beta.2</h2>
+      <ul>
+        <li><b>Batch closing.</b> Close a list of PMs to the same end state, which InfoView can't do. Batch PM now has a clear option to close each work order.</li>
+        <li><b>Finish only what's missing.</b> Batch PM checks each work order first. Labor, parts, expenses, files, equipment, check boxes, comments, and status that already match are left alone, so partly finished work orders are fine.</li>
+        <li><b>Attach FSRs to every work order.</b> Add up to 10 files once and ROD uploads them to each work order in the batch. Files already there with the same name aren't uploaded again.</li>
+        <li><b>Vendor test equipment.</b> Batch PM can set InfoView's Vendor Test Equipment option for vendor FSRs.</li>
+        <li><b>Templates from a list of work orders.</b> Template discovery can now read a list of closed PM work orders, not just a range of asset tags.</li>
+        <li><b>Safer recovery.</b> <b>Re-check and finish…</b> reads a stopped work order again before finishing it.</li>
+      </ul>
+    </div>
+  </section>
+
   <section id="demo">
     <div class="wrap">
       <h2>Work order demos</h2>
-      <p>Both demos use fictional records and simulated saves. Neither connects to InfoView or closes a work order. They show a newer build than the current downloads.</p>
+      <p>Both demos use fictional records and simulated saves. Neither connects to InfoView or closes a work order.</p>
       <p><a href="#demo-pm">Jump to preventive maintenance (PM)</a></p>
       <article id="demo-cm" class="demo-workflow">
         <h3>Corrective maintenance (CM)</h3>
@@ -156,6 +222,14 @@
         <article class="card">
           <h3>Find the right work order</h3>
           <p>Scan or type an asset tag to find work orders. If more than one matches, choose the one you worked on.</p>
+        </article>
+        <article class="card">
+          <h3>Make templates from earlier PMs</h3>
+          <p>Let ROD read closed PMs from a range of asset tags or a list of work orders. You review each one before it's saved as a draft template.</p>
+        </article>
+        <article class="card">
+          <h3>Close a batch</h3>
+          <p>Close a whole list of PMs, such as a vendor visit with one FSR. <a href="#batch">See batch closing</a>.</p>
         </article>
         <article class="card">
           <h3>Scan the next asset</h3>
