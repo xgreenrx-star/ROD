@@ -136,9 +136,33 @@
 
   <section id="demo">
     <div class="wrap">
-      <h2>Work order demos</h2>
-      <p>Both demos use fictional records and simulated saves. Neither connects to InfoView or closes a work order.</p>
-      <p><a href="#demo-pm">Jump to preventive maintenance (PM)</a></p>
+      <h2>Demo videos</h2>
+      <p>The demos use fictional records. They don't connect to InfoView or close a work order.</p>
+      <p><a href="#demo-setup">Setup and PM templates</a> · <a href="#demo-cm">Corrective maintenance (CM)</a> · <a href="#demo-pm">Preventive maintenance (PM)</a></p>
+      <article id="demo-setup" class="demo-workflow">
+        <h3>Start here: setup and PM templates</h3>
+        <p>A narrated walkthrough, about 5 minutes. It covers signing in, Settings, and three ways to make PM templates: by hand from an asset tag, from a range of asset tags, and from a list of work orders.</p>
+        <figure class="demo">
+          <video controls playsinline preload="none" poster="videos/rod-setup-demo.jpg" aria-label="ROD setup and PM template walkthrough">
+            <source src="videos/rod-setup-demo.mp4" type="video/mp4">
+            <track kind="captions" src="videos/rod-setup-demo.en.vtt" srclang="en" label="English">
+          </video>
+          <figcaption>Turn your sound on. Captions are available.</figcaption>
+        </figure>
+        <p class="note"><a href="videos/rod-setup-demo.mp4">Open or download the setup video</a></p>
+        <details>
+          <summary>Read the setup walkthrough</summary>
+          <ol class="steps">
+            <li>Sign in on InfoView's own page. Wait for <b>InfoView session: ready</b>.</li>
+            <li>Open <b>Settings</b>. Leave <b>Auto accept Service Requests</b> off, check your name next to <b>Assign to</b>, and choose <b>Apply settings</b> if you change anything.</li>
+            <li>By hand: open <b>Template Editor</b>, type a full asset tag, and choose <b>Load checklist</b>. Mark what you checked, fill in Equipment, Labor, and Close-out, then choose <b>Save template</b>.</li>
+            <li>By asset tags: choose <b>Discover PM templates…</b>, enter the first and last tag, and choose <b>Start new run</b>. Review each example and choose <b>Accept</b>.</li>
+            <li>By work orders: set <b>Source</b> to <b>Work order list</b>, paste closed PM work order numbers, and start the run.</li>
+            <li>Check each draft before you rely on it. <b>Coverage report…</b> shows which templates are ready.</li>
+          </ol>
+          <p>See <a href="manuals/ROD_Manual.html#discover-templates">Make templates from earlier PMs</a> in the manual.</p>
+        </details>
+      </article>
       <article id="demo-cm" class="demo-workflow">
         <h3>Corrective maintenance (CM)</h3>
         <p>Open a work order, enter what you found, and review it before closing.</p>

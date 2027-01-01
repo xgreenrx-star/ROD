@@ -1,0 +1,140 @@
+WEBVTT
+
+00:00:01.951 --> 00:00:05.066
+Hi! Let's get ROD set up so it's ready to work for you.
+
+00:00:05.617 --> 00:00:15.281
+We'll sign in, check the settings, and make PM templates three different ways. Everything here is made-up demo data, so nothing goes to the real InfoView.
+
+00:00:15.886 --> 00:00:24.441
+A template is ROD's memory of the usual answers for one model: the checklist results, the test equipment, the labor, and how you close it out.
+
+00:00:25.047 --> 00:00:29.911
+ROD needs that before it can fill in a PM for you, so this is the first thing to do.
+
+00:00:31.147 --> 00:00:39.595
+When you open ROD, InfoView's own sign-in page opens in a browser window. Sign in with your own account, just like you always do.
+
+00:00:40.180 --> 00:00:47.988
+Wait until ROD says InfoView session: ready. Then ROD tucks the browser away. If you ever want to see it, use Show Monitor.
+
+00:00:48.549 --> 00:00:55.056
+We'll use two buttons today: Settings and Template Editor. Leave Auto-complete unchecked while you're still learning.
+
+00:00:55.615 --> 00:00:57.023
+Let's start with Settings.
+
+00:00:57.634 --> 00:01:06.935
+At the top is service request automation. Leave auto accept off for now. When it's on, ROD really does accept requests and create work orders.
+
+00:01:07.542 --> 00:01:10.209
+Check that your own name is picked next to Assign to.
+
+00:01:10.775 --> 00:01:19.202
+Next are the PM checklist value helpers. They can help with number readings, like reusing your last measurement. They start out turned off, and that's fine.
+
+00:01:19.759 --> 00:01:21.935
+The experimental pilot can stay off.
+
+00:01:22.535 --> 00:01:26.247
+Under Appearance you can change the look, and turn sounds up or down.
+
+00:01:26.826 --> 00:01:31.690
+The connection section holds the InfoView web address. You normally won't need to touch it.
+
+00:01:32.259 --> 00:01:41.155
+Backup is worth knowing about. It saves your settings and templates in a password-protected file, so you can move to a new computer without starting over.
+
+00:01:41.759 --> 00:01:46.751
+Test equipment list keeps track of your testers, so you can pick them instead of typing tags.
+
+00:01:47.354 --> 00:01:51.237
+If you change anything, choose Apply settings. Then close the window.
+
+00:01:51.787 --> 00:01:59.744
+Now for templates. Open the Template Editor. Your saved templates show up on the left, and the right side is where you build or change one.
+
+00:02:00.300 --> 00:02:05.953
+Saving a template only saves it on your computer. It never changes a work order in InfoView.
+
+00:02:06.527 --> 00:02:11.434
+Way number one is by hand. Type the full asset tag, then choose Load checklist.
+
+00:02:13.305 --> 00:02:20.665
+ROD looks up the asset, finds its model, and pulls in the checklist. It also shows which work order the checklist came from.
+
+00:02:21.259 --> 00:02:29.728
+New lines start out as N/A, or not applicable. Go down the list and mark each thing you actually check as Pass. Don't leave a line on N/A without looking.
+
+00:02:30.291 --> 00:02:34.856
+If a line needs a reading, like leakage current, type it in the measurement box.
+
+00:02:35.465 --> 00:02:41.353
+On the Equipment tab, tick each item you want saved. Say you used test equipment, and pick your tester.
+
+00:02:43.254 --> 00:02:47.819
+On the Labor tab, tick the boxes, then enter your usual hours and what you did.
+
+00:02:50.884 --> 00:02:55.535
+On the Close-out tab, set the status to Closed, and the result to Passed PM.
+
+00:02:57.279 --> 00:03:06.388
+Then choose Save template. Manual ready means it's good to use. Leave the Auto-complete approval box unchecked until you've double-checked everything.
+
+00:03:06.998 --> 00:03:17.153
+Building every template by hand takes a while. The other two ways let ROD copy from PMs that are already done and closed. Choose Discover PM templates.
+
+00:03:17.734 --> 00:03:25.713
+Way number two is a range of asset tags. Enter the first and last tag. Both need the same letters and the same number of digits.
+
+00:03:26.273 --> 00:03:35.297
+Choose Start new run, and confirm. ROD looks at one asset at a time for a closed PM. It only reads. Nothing changes in InfoView.
+
+00:03:35.900 --> 00:03:42.236
+It found one. Look over what it copied: the source work order, each checklist line, the equipment, and the labor.
+
+00:03:43.216 --> 00:03:46.629
+If it looks right, choose Accept. That saves it as a draft.
+
+00:03:47.211 --> 00:03:53.504
+ROD keeps going on its own. The next pump is the same model, so it's skipped, and it stops at a ventilator.
+
+00:03:54.056 --> 00:03:59.155
+This work order has two labor entries, so pick the one you want to copy. Then accept it.
+
+00:04:02.186 --> 00:04:07.370
+The last tag is a scale with no closed PM, so ROD skips it and tells you why.
+
+00:04:07.964 --> 00:04:13.895
+Way number three is a list of work orders. Use this when you already know which PMs were done well.
+
+00:04:14.445 --> 00:04:19.202
+Change Source to Work order list, then paste in your closed PM work order numbers.
+
+00:04:21.630 --> 00:04:25.171
+Start the run. ROD opens each work order, one at a time.
+
+00:04:27.779 --> 00:04:29.635
+Here's a good one, so we'll accept it.
+
+00:04:34.666 --> 00:04:37.439
+Now it reads the other two. Give it a few seconds.
+
+00:04:38.362 --> 00:04:44.207
+The next one is still open, so it's skipped. The last one is a model we already have, so that's skipped too.
+
+00:04:44.810 --> 00:04:51.551
+When discovery is done, close it. Your new drafts are in the list. Open each one and check it before you rely on it.
+
+00:04:52.664 --> 00:04:56.952
+The Coverage report shows which templates are ready, and which ones still need work.
+
+00:04:58.558 --> 00:05:04.809
+Once you have templates, ROD can help fill in PMs for those models. Back up your templates now and then.
+
+00:05:05.377 --> 00:05:09.750
+And if you're ever not sure something saved, check InfoView before you try again.
+
+00:05:10.330 --> 00:05:16.474
+That's it. You're ready to go! To close a whole batch of work orders at once, watch the batch closing video.
+
